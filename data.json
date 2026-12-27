@@ -5,13 +5,13 @@
             "qrCode": "STJAMES-STOP-0",
             "lat": 48.523254,
             "lng": -1.321598,
-            "title": "0.Saint-James - Château Place Calvaire",
+            "title": "0. Saint-James - Château Place Calvaire",
             "subtitle": "Château de Guillaume Le Conquérant place du calvaire",
             "image": "photos/stop_0.jpg",
-            "audioFile": "audio/stop_0.mp3",
-            "audioText": " Sous vos pieds, un poste d'observation stratégique : Située sur une hauteur dominant les vallées du Beuvron et de la Guerge, la place du Calvaire est l'emplacement exact où Guillaume le Conquérant, alors duc de Normandie, fit bâtir un château fort et une importante enceinte fortifiée au XIᵉ siècle. En raison de sa position frontalière, ce bastion servait de place forte et de tour de guet pour défendre la frontière sud-ouest du duché de Normandie contre les incursions des ducs et seigneurs bretons voisins. ",
+            "audioFile": "audio/stop_0_fr.mp3",
+            "audioText": "Sous vos pieds, un poste d'observation stratégique : Située sur une hauteur dominant les vallées du Beuvron et de la Guerge, la place du Calvaire est l'emplacement exact où Guillaume le Conquérant, alors duc de Normandie, fit bâtir un château fort et une importante enceinte fortifiée au XIᵉ siècle.",
             "quiz": {
-                "question": "Sur quelle place se situais le Château de cette étape ?",
+                "question": "Sur quelle place se situait le Château de cette étape ?",
                 "options": [
                     {
                         "text": "Place Calvaire",
@@ -28,6 +28,56 @@
                 ],
                 "badgeName": "Châtelain du Calvaire",
                 "badgeIcon": "🏰"
+            },
+            "en": {
+                "title": "0. Saint-James - Place Calvaire Castle",
+                "subtitle": "William the Conqueror's Castle on Place du Calvaire",
+                "audioText": "Beneath your feet lies a strategic observation post: Located on a height overlooking the Beuvron and Guerge valleys, Place du Calvaire is the exact spot where William the Conqueror, then Duke of Normandy, built a fortified castle and a major fortified wall in the 11th century.",
+                "quiz": {
+                    "question": "On which square was the Castle of this stop located?",
+                    "options": [
+                        {
+                            "text": "Place Calvaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "Place de l'Église",
+                            "correct": false
+                        },
+                        {
+                            "text": "Place des Douves",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Lord of Calvaire",
+                    "badgeIcon": "🏰"
+                },
+                "audioFile": "audio/stop_0_en.mp3"
+            },
+            "de": {
+                "title": "0. Saint-James - Burg Place Calvaire",
+                "subtitle": "Burg von Wilhelm dem Eroberer auf dem Place du Calvaire",
+                "audioText": "Unter Ihren Füßen liegt ein strategischer Beobachtungsposten: Auf einer Anhöhe über den Tälern des Beuvron und der Guerge gelegen, ist der Place du Calvaire genau der Ort, an dem Wilhelm der Eroberer, damals Herzog der Normandie, im 11. Jahrhundert eine befestigte Burg und eine große Stadtmauer errichten ließ.",
+                "quiz": {
+                    "question": "Auf welchem Platz befand sich die Burg dieser Station?",
+                    "options": [
+                        {
+                            "text": "Place Calvaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "Place de l'Église",
+                            "correct": false
+                        },
+                        {
+                            "text": "Place des Douves",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Burgherr von Calvaire",
+                    "badgeIcon": "🏰"
+                },
+                "audioFile": "audio/stop_0_de.mp3"
             }
         },
         {
@@ -38,7 +88,7 @@
             "title": "1. Stèle Guillaume le Conquérant",
             "subtitle": "Sur les pas du Duc de Normandie",
             "image": "photos/stop_1.jpg",
-            "audioFile": "audio/stop_1.mp3",
+            "audioFile": "audio/stop_1_fr.mp3",
             "audioText": "Cette stèle commémore le passage et l'importance de Guillaume le Conquérant dans l'histoire de la fondation et de la fortification de la place forte de Saint-James.",
             "quiz": {
                 "question": "Que commémore cette stèle à Saint-James ?",
@@ -58,17 +108,67 @@
                 ],
                 "badgeName": "Compagnon du Conquérant",
                 "badgeIcon": "👑"
+            },
+            "en": {
+                "title": "1. William the Conqueror Stele",
+                "subtitle": "In the footsteps of the Duke of Normandy",
+                "audioText": "This stele commemorates the passage and importance of William the Conqueror in the history of the founding and fortification of Saint-James.",
+                "quiz": {
+                    "question": "What does this stele commemorate in Saint-James?",
+                    "options": [
+                        {
+                            "text": "William the Conqueror",
+                            "correct": true
+                        },
+                        {
+                            "text": "A royal peace treaty",
+                            "correct": false
+                        },
+                        {
+                            "text": "The discovery of a spring",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Conqueror's Companion",
+                    "badgeIcon": "👑"
+                },
+                "audioFile": "audio/stop_1_en.mp3"
+            },
+            "de": {
+                "title": "1. Stele Wilhelm der Eroberer",
+                "subtitle": "Auf den Spuren des Herzogs der Normandie",
+                "audioText": "Diese Stele erinnert an den Besuch und die Bedeutung Wilhelms des Eroberers in der Geschichte der Gründung und Befestigung der Festung Saint-James.",
+                "quiz": {
+                    "question": "Woran erinnert diese Stele in Saint-James?",
+                    "options": [
+                        {
+                            "text": "Wilhelm der Eroberer",
+                            "correct": true
+                        },
+                        {
+                            "text": "Einen königlichen Friedensvertrag",
+                            "correct": false
+                        },
+                        {
+                            "text": "Die Entdeckung einer Quelle",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Gefährte des Eroberers",
+                    "badgeIcon": "👑"
+                },
+                "audioFile": "audio/stop_1_de.mp3"
             }
         },
         {
             "id": 2,
             "qrCode": "STJAMES-STOP-2",
-           "lat": 48.523786578917075,
-            "lng": -1.324939833297769,
+            "lat": 48.523786,
+            "lng": -1.324939,
             "title": "2. Place des Douves",
             "subtitle": "Les anciennes protections de la cité",
             "image": "photos/stop_2.jpg",
-            "audioFile": "audio/stop_2.mp3",
+            "audioFile": "audio/stop_2_fr.mp3",
             "audioText": "La Place des Douves rappelle l'emplacement des fossés et douves qui protégeaient autrefois les remparts de la ville des assauts extérieurs.",
             "quiz": {
                 "question": "Quel rôle jouaient les douves autour de la place forte ?",
@@ -88,6 +188,56 @@
                 ],
                 "badgeName": "Gardien des Douves",
                 "badgeIcon": "🛡️"
+            },
+            "en": {
+                "title": "2. Place des Douves (Moat Square)",
+                "subtitle": "The ancient protections of the city",
+                "audioText": "Place des Douves recalls the location of the moats and ditches that once protected the town ramparts from external assaults.",
+                "quiz": {
+                    "question": "What role did the moats play around the fortress?",
+                    "options": [
+                        {
+                            "text": "Protect the town from outside assaults",
+                            "correct": true
+                        },
+                        {
+                            "text": "Serve as a flea market",
+                            "correct": false
+                        },
+                        {
+                            "text": "Host water jousting",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Moat Guardian",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_2_en.mp3"
+            },
+            "de": {
+                "title": "2. Place des Douves (Grabenplatz)",
+                "subtitle": "Die alten Schutzanlagen der Stadt",
+                "audioText": "Der Place des Douves erinnert an die Lage der Gräben, die einst die Stadtmauern vor Angriffen von außen schützten.",
+                "quiz": {
+                    "question": "Welche Rolle spielten die Gräben rund um die Festung?",
+                    "options": [
+                        {
+                            "text": "Die Stadt vor Angriffen von außen schützen",
+                            "correct": true
+                        },
+                        {
+                            "text": "Als Flohmarkt dienen",
+                            "correct": false
+                        },
+                        {
+                            "text": "Wasserturniere austragen",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter der Gräben",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_2_de.mp3"
             }
         },
         {
@@ -98,7 +248,7 @@
             "title": "3. Place de l'Église",
             "subtitle": "Cœur spirituel de la cité",
             "image": "photos/stop_3.jpg",
-            "audioFile": "audio/stop_3.mp3",
+            "audioFile": "audio/stop_3_fr.mp3",
             "audioText": "La Place de l'Église constitue le cœur historique et religieux de Saint-James, témoin de la vie paroissiale au fil des siècles.",
             "quiz": {
                 "question": "Que représente la Place de l'Église dans la cité ?",
@@ -118,6 +268,56 @@
                 ],
                 "badgeName": "Fidèle de la Place",
                 "badgeIcon": "⛪"
+            },
+            "en": {
+                "title": "3. Church Square",
+                "subtitle": "Spiritual heart of the city",
+                "audioText": "Place de l'Église constitutes the historical and religious heart of Saint-James, witnessing parish life over the centuries.",
+                "quiz": {
+                    "question": "What does Church Square represent in the city?",
+                    "options": [
+                        {
+                            "text": "The historical and religious heart",
+                            "correct": true
+                        },
+                        {
+                            "text": "The main military district",
+                            "correct": false
+                        },
+                        {
+                            "text": "The old port area",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Faithful of the Square",
+                    "badgeIcon": "⛪"
+                },
+                "audioFile": "audio/stop_3_en.mp3"
+            },
+            "de": {
+                "title": "3. Place de l'Église (Kirchplatz)",
+                "subtitle": "Spirituelles Herz der Stadt",
+                "audioText": "Der Kirchplatz bildet das historische und religiöse Herz von Saint-James und zeugt vom Gemeindeleben im Laufe der Jahrhunderte.",
+                "quiz": {
+                    "question": "Was stellt der Kirchplatz in der Stadt dar?",
+                    "options": [
+                        {
+                            "text": "Das historische und religiöse Herz",
+                            "correct": true
+                        },
+                        {
+                            "text": "Das Hauptmilitärviertel",
+                            "correct": false
+                        },
+                        {
+                            "text": "Das alte Hafengebiet",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Treuer des Platzes",
+                    "badgeIcon": "⛪"
+                },
+                "audioFile": "audio/stop_3_de.mp3"
             }
         },
         {
@@ -128,7 +328,7 @@
             "title": "4. Chemin de Ronde",
             "subtitle": "Sur les traces des sentinelles",
             "image": "photos/stop_4.jpg",
-            "audioFile": "audio/stop_4.mp3",
+            "audioFile": "audio/stop_4_fr.mp3",
             "audioText": "Le chemin de ronde permettait aux gardes de circuler rapidement le long des fortifications pour surveiller les abords de la cité.",
             "quiz": {
                 "question": "Qui empruntait principalement le chemin de ronde ?",
@@ -148,6 +348,56 @@
                 ],
                 "badgeName": "Sentinelle des Remparts",
                 "badgeIcon": "🏹"
+            },
+            "en": {
+                "title": "4. Rampart Wall Walk",
+                "subtitle": "In the footsteps of the sentinels",
+                "audioText": "The wall walk allowed guards to move quickly along the fortifications to monitor the approaches to the town.",
+                "quiz": {
+                    "question": "Who mainly used the wall walk?",
+                    "options": [
+                        {
+                            "text": "Guards and sentinels",
+                            "correct": true
+                        },
+                        {
+                            "text": "Wine merchants",
+                            "correct": false
+                        },
+                        {
+                            "text": "Traveling pilgrims",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Rampart Sentinel",
+                    "badgeIcon": "🏹"
+                },
+                "audioFile": "audio/stop_4_en.mp3"
+            },
+            "de": {
+                "title": "4. Wehrgang (Chemin de Ronde)",
+                "subtitle": "Auf den Spuren der Wachposten",
+                "audioText": "Der Wehrgang ermöglichte es den Wachen, sich schnell entlang der Befestigungsanlagen zu bewegen, um die Umgebung der Stadt zu überwachen.",
+                "quiz": {
+                    "question": "Wer nutzte hauptsächlich den Wehrgang?",
+                    "options": [
+                        {
+                            "text": "Wachen und Wachposten",
+                            "correct": true
+                        },
+                        {
+                            "text": "Weinhändler",
+                            "correct": false
+                        },
+                        {
+                            "text": "Durchreisende Pilger",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter der Stadtmauer",
+                    "badgeIcon": "🏹"
+                },
+                "audioFile": "audio/stop_4_de.mp3"
             }
         },
         {
@@ -158,7 +408,7 @@
             "title": "5. Rue Pendante",
             "subtitle": "Une artère escarpée de la vieille ville",
             "image": "photos/stop_5.jpg",
-            "audioFile": "audio/stop_5.mp3",
+            "audioFile": "audio/stop_5_fr.mp3",
             "audioText": "La Rue Pendante tire son nom de sa pente abrupte qui relie différentes strates de la ville historique.",
             "quiz": {
                 "question": "Pourquoi la Rue Pendante porte-t-elle ce nom ?",
@@ -178,6 +428,56 @@
                 ],
                 "badgeName": "Marcheur des Pentes",
                 "badgeIcon": "🧗"
+            },
+            "en": {
+                "title": "5. Steep Street (Rue Pendante)",
+                "subtitle": "A steep alley in the old town",
+                "audioText": "Rue Pendante gets its name from its steep slope connecting different levels of the historical town.",
+                "quiz": {
+                    "question": "Why is Rue Pendante named this way?",
+                    "options": [
+                        {
+                            "text": "Because of its steep slope",
+                            "correct": true
+                        },
+                        {
+                            "text": "Because of suspension bridges",
+                            "correct": false
+                        },
+                        {
+                            "text": "In memory of a hanged lord",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Slope Walker",
+                    "badgeIcon": "🧗"
+                },
+                "audioFile": "audio/stop_5_en.mp3"
+            },
+            "de": {
+                "title": "5. Rue Pendante (Steile Gasse)",
+                "subtitle": "Eine steile Gasse in der Altstadt",
+                "audioText": "Die Rue Pendante verdankt ihren Namen ihrem steilen Gefälle, das verschiedene Ebenen der historischen Stadt verbindet.",
+                "quiz": {
+                    "question": "Warum trägt die Rue Pendante diesen Namen?",
+                    "options": [
+                        {
+                            "text": "Wegen ihres steilen Gefälles",
+                            "correct": true
+                        },
+                        {
+                            "text": "Wegen der Hängebrücken",
+                            "correct": false
+                        },
+                        {
+                            "text": "Zur Erinnerung an einen gehängten Herrn",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wanderer der Hänge",
+                    "badgeIcon": "🧗"
+                },
+                "audioFile": "audio/stop_5_de.mp3"
             }
         },
         {
@@ -185,10 +485,10 @@
             "qrCode": "STJAMES-STOP-6",
             "lat": 48.524868,
             "lng": -1.320276,
-            "title": "6. RueLLE Cardin",
+            "title": "6. Ruelle Cardin",
             "subtitle": "L'ancienne route commerçante",
             "image": "photos/stop_6.jpg",
-            "audioFile": "audio/stop_6.mp3",
+            "audioFile": "audio/stop_6_fr.mp3",
             "audioText": "Cette ruelle historique menait vers Saint-Hilaire et accueillait de nombreuses activités liées au travail de la laine et au commerce.",
             "quiz": {
                 "question": "Vers quelle direction majeure menait cette rue historique ?",
@@ -208,18 +508,68 @@
                 ],
                 "badgeName": "Voyageur des Voies",
                 "badgeIcon": "🗺️"
+            },
+            "en": {
+                "title": "6. Cardin Lane",
+                "subtitle": "The old trading route",
+                "audioText": "This historical alley led towards Saint-Hilaire and hosted many activities related to wool processing and trade.",
+                "quiz": {
+                    "question": "Towards which major direction did this historical street lead?",
+                    "options": [
+                        {
+                            "text": "Saint-Hilaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "Le Mont-Saint-Michel",
+                            "correct": false
+                        },
+                        {
+                            "text": "Granville",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Pathway Traveler",
+                    "badgeIcon": "🗺️"
+                },
+                "audioFile": "audio/stop_6_en.mp3"
+            },
+            "de": {
+                "title": "6. Ruelle Cardin (Cardin-Gasse)",
+                "subtitle": "Die alte Handelsstraße",
+                "audioText": "Diese historische Gasse führte in Richtung Saint-Hilaire und beherbergte zahlreiche Aktivitäten rund um die Wollverarbeitung und den Handel.",
+                "quiz": {
+                    "question": "In welche Hauptrichtung führte diese historische Straße?",
+                    "options": [
+                        {
+                            "text": "Saint-Hilaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "Le Mont-Saint-Michel",
+                            "correct": false
+                        },
+                        {
+                            "text": "Granville",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Reisender der Wege",
+                    "badgeIcon": "🗺️"
+                },
+                "audioFile": "audio/stop_6_de.mp3"
             }
         },
         {
             "id": 7,
             "qrCode": "STJAMES-STOP-7",
-            "lat": 48.52488166738808,
-            "lng": -1.3196412897987067,
-            "title": "7. La porte du Maine ou de Saint-Hilaire",
+            "lat": 48.524881,
+            "lng": -1.319641,
+            "title": "7. La Porte du Maine",
             "subtitle": "Un accès fortifié emblématique",
             "image": "photos/stop_7.jpg",
-            "audioFile": "audio/stop_7.mp3",
-            "audioText": "Située vers l'est/sud-est, cette porte ouvrait la route en direction de Saint-Hilaire-du-Harcouët et, par extension, vers les marches de la province du Maine. C'est en raison de cette orientation géographique qu'elle était communément appelée la porte du Maine. Alors que les portes d'Avranches et de Fougères géraient l'axe nord-sud (la ligne de fracture Normandie-Bretagne), la porte de Saint-Hilaire contrôlait les flux venant de l'intérieur des terres et des seigneuries voisines de l'est. Lors des grands conflits (comme la guerre de Cent Ans ou les mouvements de troupes de 1426), les armées arrivant du Maine ou d'Anjou par l'est convergeaient naturellement vers ce secteur des fortifications pour tenter d'investir la place.",
+            "audioFile": "audio/stop_7_fr.mp3",
+            "audioText": "Située vers l'est, cette porte ouvrait la route en direction de Saint-Hilaire-du-Harcouët et de la province du Maine.",
             "quiz": {
                 "question": "Quel était le rôle de la Porte du Maine ?",
                 "options": [
@@ -238,6 +588,56 @@
                 ],
                 "badgeName": "Portier de la Cité",
                 "badgeIcon": "🔑"
+            },
+            "en": {
+                "title": "7. The Maine Gate",
+                "subtitle": "An iconic fortified entrance",
+                "audioText": "Located to the east, this gate opened the route towards Saint-Hilaire-du-Harcouët and the Maine province.",
+                "quiz": {
+                    "question": "What was the main role of Maine Gate?",
+                    "options": [
+                        {
+                            "text": "Control access into the fortified walls",
+                            "correct": true
+                        },
+                        {
+                            "text": "Serve as the mayor's residence",
+                            "correct": false
+                        },
+                        {
+                            "text": "Serve as a city prison",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "City Doorkeeper",
+                    "badgeIcon": "🔑"
+                },
+                "audioFile": "audio/stop_7_en.mp3"
+            },
+            "de": {
+                "title": "7. Porte du Maine (Maine-Tor)",
+                "subtitle": "Ein symbolträchtiger befestigter Zugang",
+                "audioText": "Dieses nach Osten ausgerichtete Tor öffnete den Weg in Richtung Saint-Hilaire-du-Harcouët und der Provinz Maine.",
+                "quiz": {
+                    "question": "Was war die Hauptrolle des Maine-Tors?",
+                    "options": [
+                        {
+                            "text": "Den Zugang zur befestigten Anlage kontrollieren",
+                            "correct": true
+                        },
+                        {
+                            "text": "Als Wohnsitz des Bürgermeisters dienen",
+                            "correct": false
+                        },
+                        {
+                            "text": "Als Stadtgefängnis dienen",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Torwächter der Stadt",
+                    "badgeIcon": "🔑"
+                },
+                "audioFile": "audio/stop_7_de.mp3"
             }
         },
         {
@@ -245,10 +645,10 @@
             "qrCode": "STJAMES-STOP-8",
             "lat": 48.524172,
             "lng": -1.321503,
-            "title": "8. Chemin Ronde, ruelle pirou",
+            "title": "8. Chemin de Ronde - Ruelle Pirou",
             "subtitle": "Jonction des fortifications",
             "image": "photos/stop_8.jpg",
-            "audioFile": "audio/stop_8.mp3",
+            "audioFile": "audio/stop_8_fr.mp3",
             "audioText": "Ce point de jonction du chemin de ronde permettait de relier différentes sections stratégiques des remparts.",
             "quiz": {
                 "question": "Que permettait cette section du chemin de ronde ?",
@@ -268,17 +668,67 @@
                 ],
                 "badgeName": "Éclaireur du Pont",
                 "badgeIcon": "🌉"
+            },
+            "en": {
+                "title": "8. Wall Walk - Pirou Lane",
+                "subtitle": "Junction of the fortifications",
+                "audioText": "This wall walk junction allowed guards to connect different strategic sections of the ramparts.",
+                "quiz": {
+                    "question": "What did this section of the wall walk allow?",
+                    "options": [
+                        {
+                            "text": "Connect different sections of ramparts",
+                            "correct": true
+                        },
+                        {
+                            "text": "Cross the river by boat",
+                            "correct": false
+                        },
+                        {
+                            "text": "Access secret underground tunnels",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Bridge Scout",
+                    "badgeIcon": "🌉"
+                },
+                "audioFile": "audio/stop_8_en.mp3"
+            },
+            "de": {
+                "title": "8. Wehrgang - Ruelle Pirou",
+                "subtitle": "Verbindungspunkt der Befestigungsanlagen",
+                "audioText": "Dieser Verbindungspunkt des Wehrgangs ermöglichte es den Wachen, verschiedene strategische Abschnitte der Stadtmauern zu verbinden.",
+                "quiz": {
+                    "question": "Was ermöglichte dieser Abschnitt des Wehrgangs?",
+                    "options": [
+                        {
+                            "text": "Verschiedene Abschnitte der Stadtmauern verbinden",
+                            "correct": true
+                        },
+                        {
+                            "text": "Den Fluss mit dem Boot überqueren",
+                            "correct": false
+                        },
+                        {
+                            "text": "Zugang zu geheimen unterirdischen Gängen",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Späher der Brücke",
+                    "badgeIcon": "🌉"
+                },
+                "audioFile": "audio/stop_8_de.mp3"
             }
         },
         {
             "id": 9,
             "qrCode": "STJAMES-STOP-9",
-            "lat":48.5231689524335,
-            "lng":-1.3209188643149155,
+            "lat": 48.523168,
+            "lng": -1.320918,
             "title": "9. Tour de la Redoute",
             "subtitle": "La sentinelle du nord",
             "image": "photos/stop_9.jpg",
-            "audioFile": "audio/stop_9.mp3",
+            "audioFile": "audio/stop_9_fr.mp3",
             "audioText": "La tour de la redoute est positionnée vers le nord pour donner l'alarme en cas d'attaque de l'envahisseur.",
             "quiz": {
                 "question": "Pourquoi appelait-on cette tour la redoute ?",
@@ -298,6 +748,56 @@
                 ],
                 "badgeName": "Guetteur de la Redoute",
                 "badgeIcon": "🛡️"
+            },
+            "en": {
+                "title": "9. Redoubt Tower",
+                "subtitle": "The northern sentinel",
+                "audioText": "The Redoubt Tower faced north to raise the alarm in case of enemy attack.",
+                "quiz": {
+                    "question": "Why was this tower called the Redoubt?",
+                    "options": [
+                        {
+                            "text": "To raise the alarm in case of attack",
+                            "correct": true
+                        },
+                        {
+                            "text": "Because it was painted red",
+                            "correct": false
+                        },
+                        {
+                            "text": "Because access was forbidden",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Redoubt Watchman",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_9_en.mp3"
+            },
+            "de": {
+                "title": "9. Turm der Redoute",
+                "subtitle": "Der Wächter des Nordens",
+                "audioText": "Der Turm der Redoute ist nach Norden ausgerichtet, um im Falle eines feindlichen Angriffs Alarm zu schlagen.",
+                "quiz": {
+                    "question": "Warum wurde dieser Turm die Redoute genannt?",
+                    "options": [
+                        {
+                            "text": "Um im Falle eines Angriffs Alarm zu schlagen",
+                            "correct": true
+                        },
+                        {
+                            "text": "Weil er rot gestrichen war",
+                            "correct": false
+                        },
+                        {
+                            "text": "Weil der Zutritt verboten war",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter der Redoute",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_9_de.mp3"
             }
         },
         {
@@ -305,11 +805,11 @@
             "qrCode": "STJAMES-STOP-10",
             "lat": 48.52412,
             "lng": -1.323318,
-            "title": "10. La porte Saint-Martin ou la Porte d'Avranches ",
-            "subtitle": "L'ouverture vers le nord/Snord-est",
+            "title": "10. La Porte d'Avranches",
+            "subtitle": "L'ouverture vers le nord",
             "image": "photos/stop_10.jpg",
-            "audioFile": "audio/stop_10.mp3",
-            "audioText": "Située au nord/nord-est de l'enceinte (à l'entrée de l'actuelle rue Saint-Martin), c'était le point de passage névralgique reliant Saint-James à Avranches et au cœur du duché de Normandie. Cette porte était l'un des points les plus fortifiés de la ville close. Elle était protégée par deux grosses tours rondes (dont l'une a longtemps été identifiée dans les textes anciens comme la tour de la Paluelle) et complétée par un système de pont-levis appelé le pont Saint-Martin, enjambant les fossés. En raison de sa position orientée vers le nord normand, c'était par cette porte que transitaient les troupes de renfort ducales puis royales françaises venant d'Avranches pour sécuriser ou ravitailler la place.",
+            "audioFile": "audio/stop_10_fr.mp3",
+            "audioText": "Située au nord de l'enceinte, c'était le point de passage névralgique reliant Saint-James à Avranches.",
             "quiz": {
                 "question": "Vers quelle ville majeure cette porte ouvrait-elle la route ?",
                 "options": [
@@ -328,6 +828,56 @@
                 ],
                 "badgeName": "Voyageur d'Avranches",
                 "badgeIcon": "🚪"
+            },
+            "en": {
+                "title": "10. Avranches Gate",
+                "subtitle": "The doorway to the north",
+                "audioText": "Located to the north of the walls, this was the main gateway connecting Saint-James to Avranches.",
+                "quiz": {
+                    "question": "To which major city did this gate lead?",
+                    "options": [
+                        {
+                            "text": "Avranches",
+                            "correct": true
+                        },
+                        {
+                            "text": "Fougères",
+                            "correct": false
+                        },
+                        {
+                            "text": "Rennes",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Avranches Traveler",
+                    "badgeIcon": "🚪"
+                },
+                "audioFile": "audio/stop_10_en.mp3"
+            },
+            "de": {
+                "title": "10. Porte d'Avranches (Avranches-Tor)",
+                "subtitle": "Das Tor nach Norden",
+                "audioText": "Im Norden der Stadtmauer gelegen, war dies der wichtigste Durchgangspunkt, der Saint-James mit Avranches verband.",
+                "quiz": {
+                    "question": "In welche größere Stadt führte dieses Tor?",
+                    "options": [
+                        {
+                            "text": "Avranches",
+                            "correct": true
+                        },
+                        {
+                            "text": "Fougères",
+                            "correct": false
+                        },
+                        {
+                            "text": "Rennes",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Reisender nach Avranches",
+                    "badgeIcon": "🚪"
+                },
+                "audioFile": "audio/stop_10_de.mp3"
             }
         },
         {
@@ -338,8 +888,8 @@
             "title": "11. Porte de Fougères",
             "subtitle": "L'axe sud des remparts",
             "image": "photos/stop_11.jpg",
-            "audioFile": "audio/stop_11.mp3",
-            "audioText": " Tournée vers le sud-ouest, cette porte constituait le verrou frontalier le plus direct face au grand rival breton, la puissante baronnie et la forteresse de Fougères (située à quelques kilomètres). Saint-James étant construite pour surveiller la Bretagne, la porte de Fougères était en première ligne lors des tensions, des trêves ou des affrontements entre les ducs de Normandie (puis les rois de France) et les ducs de Bretagne. C'est par cette direction que s'escarmouchaient les garnisons et que refluèrent par exemple les armées coalisées après le fameux et désastreux siège de Saint-James en 1426. Mentions d'archives : Elle apparaît régulièrement dans les rôles de comptes et de garde de la fin du Moyen Âge, la ville réquisitionnant ses habitants pour y assurer la garde (un jour et une nuit) sur commandement royal en cas de menace de guerre.",
+            "audioFile": "audio/stop_11_fr.mp3",
+            "audioText": "Tournée vers le sud-ouest, cette porte constituait le verrou frontalier le plus direct face au grand rival breton.",
             "quiz": {
                 "question": "Quelle direction principale protégeait la Porte de Fougères ?",
                 "options": [
@@ -358,6 +908,56 @@
                 ],
                 "badgeName": "Gardien de Fougères",
                 "badgeIcon": "🌿"
+            },
+            "en": {
+                "title": "11. Fougères Gate",
+                "subtitle": "The southern rampart axis",
+                "audioText": "Facing southwest, this gate constituted the most direct border barrier facing the rival Duchy of Brittany.",
+                "quiz": {
+                    "question": "Which main direction did Fougères Gate protect?",
+                    "options": [
+                        {
+                            "text": "South towards Fougères",
+                            "correct": true
+                        },
+                        {
+                            "text": "North towards the sea",
+                            "correct": false
+                        },
+                        {
+                            "text": "East towards forests",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Fougères Guardian",
+                    "badgeIcon": "🌿"
+                },
+                "audioFile": "audio/stop_11_en.mp3"
+            },
+            "de": {
+                "title": "11. Porte de Fougères (Fougères-Tor)",
+                "subtitle": "Die Südachse der Stadtmauern",
+                "audioText": "Nach Südwesten ausgerichtet, bildete dieses Tor die direkteste Grenzbarriere gegenüber dem rivalisierenden Herzogtum Bretagne.",
+                "quiz": {
+                    "question": "Welche Hauptrichtung schützte das Fougères-Tor?",
+                    "options": [
+                        {
+                            "text": "Süden nach Fougères",
+                            "correct": true
+                        },
+                        {
+                            "text": "Norden zum Meer",
+                            "correct": false
+                        },
+                        {
+                            "text": "Osten in Richtung der Wälder",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter von Fougères",
+                    "badgeIcon": "🌿"
+                },
+                "audioFile": "audio/stop_11_de.mp3"
             }
         },
         {
@@ -368,8 +968,8 @@
             "title": "12. Église Saint-Martin",
             "subtitle": "Ancien édifice central de la cité",
             "image": "photos/stop_12.jpg",
-            "audioFile": "audio/stop_12.mp3",
-            "audioText": "L'église Saint-Martin du Bellay, aujourd'hui disparue dans sa structure d'origine, occupait une place centrale dans la vie religieuse de Saint-James.",
+            "audioFile": "audio/stop_12_fr.mp3",
+            "audioText": "L'église Saint-Martin du Bellay occupait une place centrale dans la vie religieuse de Saint-James.",
             "quiz": {
                 "question": "Quel était le nom complet de cette église historique ?",
                 "options": [
@@ -386,8 +986,58 @@
                         "correct": false
                     }
                 ],
-                "badgeName": "Erudit de Saint-Martin",
+                "badgeName": "Érudit de Saint-Martin",
                 "badgeIcon": "🏛️"
+            },
+            "en": {
+                "title": "12. Saint-Martin Church",
+                "subtitle": "Former central building of the town",
+                "audioText": "Saint-Martin du Bellay church occupied a central place in the religious life of Saint-James.",
+                "quiz": {
+                    "question": "What was the full name of this historical church?",
+                    "options": [
+                        {
+                            "text": "Saint-Martin du Bellay",
+                            "correct": true
+                        },
+                        {
+                            "text": "Saint-Martin de Tours",
+                            "correct": false
+                        },
+                        {
+                            "text": "Saint-Martin des Champs",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Scholar of Saint-Martin",
+                    "badgeIcon": "🏛️"
+                },
+                "audioFile": "audio/stop_12_en.mp3"
+            },
+            "de": {
+                "title": "12. Kirche Saint-Martin",
+                "subtitle": "Ehemaliges zentrales Gebäude der Stadt",
+                "audioText": "Die Kirche Saint-Martin du Bellay nahm einen zentralen Platz im religiösen Leben von Saint-James ein.",
+                "quiz": {
+                    "question": "Wie lautete der vollständige Name dieser historischen Kirche?",
+                    "options": [
+                        {
+                            "text": "Saint-Martin du Bellay",
+                            "correct": true
+                        },
+                        {
+                            "text": "Saint-Martin de Tours",
+                            "correct": false
+                        },
+                        {
+                            "text": "Saint-Martin des Champs",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Gelehrter von Saint-Martin",
+                    "badgeIcon": "🏛️"
+                },
+                "audioFile": "audio/stop_12_de.mp3"
             }
         },
         {
@@ -398,10 +1048,10 @@
             "title": "13. Porte Saint-Martin Cimetière",
             "subtitle": "Aux abords de l'ancien cimetière",
             "image": "photos/stop_13.jpg",
-            "audioFile": "audio/stop_13.mp3",
-            "audioText": "Ce secteur marque l'emplacement de la porte Saint-Martin et de l'ancien cimetière périphérique de la communauté.",
+            "audioFile": "audio/stop_13_fr.mp3",
+            "audioText": "Ce secteur marque l'emplacement de la porte Saint-Martin et de l'ancien cimetière périphérique.",
             "quiz": {
-                "question": "Qu'y avait-il historiquement à proximité de cette porte extérieure ?",
+                "question": "Qu'y avait-il historiquement à proximité de cette porte ?",
                 "options": [
                     {
                         "text": "Un ancien cimetière",
@@ -418,6 +1068,56 @@
                 ],
                 "badgeName": "Mémoire du Cimetière",
                 "badgeIcon": "⚰️"
+            },
+            "en": {
+                "title": "13. Saint-Martin Cemetery Gate",
+                "subtitle": "Near the ancient cemetery",
+                "audioText": "This section marks the site of the Saint-Martin gate and the outer ancient parish cemetery.",
+                "quiz": {
+                    "question": "What was historically located near this gate?",
+                    "options": [
+                        {
+                            "text": "An old cemetery",
+                            "correct": true
+                        },
+                        {
+                            "text": "A horse market",
+                            "correct": false
+                        },
+                        {
+                            "text": "The town river port",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Cemetery Keeper",
+                    "badgeIcon": "⚰️"
+                },
+                "audioFile": "audio/stop_13_en.mp3"
+            },
+            "de": {
+                "title": "13. Tor Saint-Martin Friedhof",
+                "subtitle": "Am Rande des alten Friedhofs",
+                "audioText": "Dieser Bereich markiert den Standort des Tors Saint-Martin und des alten äußeren Gemeindefriedhofs.",
+                "quiz": {
+                    "question": "Was befand sich historisch gesehen in der Nähe dieses Tors?",
+                    "options": [
+                        {
+                            "text": "Ein alter Friedhof",
+                            "correct": true
+                        },
+                        {
+                            "text": "Ein großer Pferdemarkt",
+                            "correct": false
+                        },
+                        {
+                            "text": "Der Flusshafen der Stadt",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Hüter des Friedhofs",
+                    "badgeIcon": "⚰️"
+                },
+                "audioFile": "audio/stop_13_de.mp3"
             }
         },
         {
@@ -428,8 +1128,8 @@
             "title": "14. Église Saint-Benoît",
             "subtitle": "Patrimoine de Saint-Benoît-de-Beuvron",
             "image": "photos/stop_14.jpg",
-            "audioFile": "audio/stop_14.mp3",
-            "audioText": "Située à Saint-Benoît-de-Beuvron, cette église témoigne de la richesse architecturale de la vallée avec son exposition du 25 juin au 18 juillet.",
+            "audioFile": "audio/stop_14_fr.mp3",
+            "audioText": "Située à Saint-Benoît-de-Beuvron, cette église témoigne de la richesse architecturale de la vallée.",
             "quiz": {
                 "question": "Quelles sont les dates de l'exposition spéciale à l'église Saint-Benoît ?",
                 "options": [
@@ -448,38 +1148,138 @@
                 ],
                 "badgeName": "Veilleur de Beuvron",
                 "badgeIcon": "⛪"
+            },
+            "en": {
+                "title": "14. Saint-Benoît Church",
+                "subtitle": "Heritage of Saint-Benoît-de-Beuvron",
+                "audioText": "Located in Saint-Benoît-de-Beuvron, this church highlights the architectural heritage of the valley.",
+                "quiz": {
+                    "question": "What are the dates of the special exhibition at Saint-Benoît Church?",
+                    "options": [
+                        {
+                            "text": "From June 25 to July 18",
+                            "correct": true
+                        },
+                        {
+                            "text": "From July 1 to August 31",
+                            "correct": false
+                        },
+                        {
+                            "text": "From May 15 to June 30",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Beuvron Watcher",
+                    "badgeIcon": "⛪"
+                },
+                "audioFile": "audio/stop_14_en.mp3"
+            },
+            "de": {
+                "title": "14. Kirche Saint-Benoît",
+                "subtitle": "Erbe von Saint-Benoît-de-Beuvron",
+                "audioText": "In Saint-Benoît-de-Beuvron gelegen, zeugt diese Kirche vom architektonischen Reichtum des Tals.",
+                "quiz": {
+                    "question": "Wann findet die Sonderausstellung in der Kirche Saint-Benoît statt?",
+                    "options": [
+                        {
+                            "text": "Vom 25. Juni bis 18. Juli",
+                            "correct": true
+                        },
+                        {
+                            "text": "Vom 1. Juli bis 31. August",
+                            "correct": false
+                        },
+                        {
+                            "text": "Vom 15. Mai bis 30. Juni",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter von Beuvron",
+                    "badgeIcon": "⛪"
+                },
+                "audioFile": "audio/stop_14_de.mp3"
             }
         },
         {
-    "id": 15,
-    "qrCode": "STJAMES-STOP-15",
-    "lat": 48.537178,
-    "lng": -1.328926,
-    "title": "15. La Haie de Terre",
-    "subtitle": "Fortifications historiques de Saint-James",
-    "image": "photos/stop_15.jpg",
-    "audioFile": "audio/stop_15.mp3",
-    "audioText": " Vous vous trouvez au cœur de la haie de terre (ou haye de tertre), un impressionnant système défensif d'une longueur totale d'environ 1 300 mètres. Élevé probablement par les ducs de Normandie avant Guillaume le Conquérant, ce vaste rempart servait de protection pour contrer les incursions des Bretons. S'étendant de la vallée de la Guerge à l'ouest à la vallée du Beuvron à l'est, l'ouvrage présentait des caractéristiques monumentales : un talus de 3,50 mètres de hauteur et de 9 mètres d'épaisseur, bordé de chaque côté par un fossé de plus d'un mètre de profondeur et de 4 mètres de largeur. Sur le plateau, ce talus rectiligne s'étirait sur 1 170 mètres. Ses extrémités plongeaient stratégiquement non seulement dans des ravins mesurant chacun environ 60 mètres, mais aussi dans des étangs (comme l'étang du Manoir du côté de la Guerge). L'ensemble était complété par des aménagements ingénieux, tels qu'une chaussée en maçonnerie très solide du côté du moulin et des étangs contournant Saint-James. Cet ancien ouvrage fortifié témoigne de toute l'ingéniosité militaire de l'époque médiévale. Avant la Seconde Guerre mondiale, il était encore possible d'apercevoir le dernier tronçon de cette haie de terre avant la Métairie. Malheureusement, cette structure historique a été rasée par les Américains le 1er août 1944, immédiatement après la Libération, afin de permettre la construction d'un terrain d'aviation. Aujourd'hui, il ne subsiste plus que quelques dizaines de mètres de cet ancien ouvrage.",
- "quiz": {
-        "question": "Quelle était la longueur approximative de la haie de terre de Saint-James ?",
-        "options": [
-            {
-                "text": "Environ 1 300 mètres",
-                "correct": true
+            "id": 15,
+            "qrCode": "STJAMES-STOP-15",
+            "lat": 48.537178,
+            "lng": -1.328926,
+            "title": "15. La Haie de Terre",
+            "subtitle": "Fortifications historiques de Saint-James",
+            "image": "photos/stop_15.jpg",
+            "audioFile": "audio/stop_15_fr.mp3",
+            "audioText": "Un impressionnant système défensif en terre d'environ 1 300 mètres de longueur pour contrer les incursions bretonnes au Moyen Âge.",
+            "quiz": {
+                "question": "Quelle était la longueur approximative de la haie de terre ?",
+                "options": [
+                    {
+                        "text": "Environ 1 300 mètres",
+                        "correct": true
+                    },
+                    {
+                        "text": "Environ 500 mètres",
+                        "correct": false
+                    },
+                    {
+                        "text": "Environ 3 000 mètres",
+                        "correct": false
+                    }
+                ],
+                "badgeName": "Veilleur de la Haie",
+                "badgeIcon": "🛡️"
             },
-            {
-                "text": "Environ 500 mètres",
-                "correct": false
+            "en": {
+                "title": "15. The Earth Rampart (Haie de Terre)",
+                "subtitle": "Historical earthworks of Saint-James",
+                "audioText": "An impressive earthen defense system about 1,300 meters long built to counter medieval Breton incursions.",
+                "quiz": {
+                    "question": "What was the approximate length of the Earth Rampart?",
+                    "options": [
+                        {
+                            "text": "About 1,300 meters",
+                            "correct": true
+                        },
+                        {
+                            "text": "About 500 meters",
+                            "correct": false
+                        },
+                        {
+                            "text": "About 3,000 meters",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Earthen Rampart Guard",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_15_en.mp3"
             },
-            {
-                "text": "Environ 3 000 mètres",
-                "correct": false
+            "de": {
+                "title": "15. Der Erdwall (Haie de Terre)",
+                "subtitle": "Historische Befestigungsanlagen von Saint-James",
+                "audioText": "Ein beeindruckendes Verteidigungssystem aus Erde von etwa 1.300 Metern Länge, um im Mittelalter bretonische Einfälle abzuwehren.",
+                "quiz": {
+                    "question": "Wie lang war der Erdwall ungefähr?",
+                    "options": [
+                        {
+                            "text": "Etwa 1.300 Meter",
+                            "correct": true
+                        },
+                        {
+                            "text": "Etwa 500 Meter",
+                            "correct": false
+                        },
+                        {
+                            "text": "Etwa 3.000 Meter",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Wächter des Erdwalls",
+                    "badgeIcon": "🛡️"
+                },
+                "audioFile": "audio/stop_15_de.mp3"
             }
-        ],
-        "badgeName": "Veilleur de Beuvron",
-        "badgeIcon": "🛡️"
-    }
-}
+        }
     ],
     "circuit_evenementiel": [
         {
@@ -490,9 +1290,9 @@
             "title": "1. Inauguration Marché Nocturne & Pierre en Lumière",
             "subtitle": "Du 20 au 22 mai",
             "image": "photos/event_1.jpg",
-            "audioFile": "audio/event_1.mp3",
-            "audioText": "Inauguration du Marché Nocturne et Pierre en Lumière. Au programme : déambulation, atelier de lanternes, spectacle de feu, béhourd, exposition des lanternes, ancêtre Canisy.",
-            "organisateur": "Pierre et Patrimoine ; bénévoles ; artistes des spectacles et de la déambulation",
+            "audioFile": "audio/event_1_fr.mp3",
+            "audioText": "Inauguration du Marché Nocturne et Pierre en Lumière. Au programme : déambulation, atelier de lanternes, spectacle de feu et béhourd.",
+            "organisateur": "Pierre et Patrimoine ; bénévoles ; artistes",
             "quiz": {
                 "question": "Quel spectacle impressionnant est proposé lors de Pierre en Lumière ?",
                 "options": [
@@ -511,6 +1311,58 @@
                 ],
                 "badgeName": "Lumière du Conquérant",
                 "badgeIcon": "🔥"
+            },
+            "en": {
+                "title": "1. Night Market & Pierre en Lumière Opening",
+                "subtitle": "May 20 to 22",
+                "audioText": "Inauguration of the Night Market and Pierre en Lumière. Featuring lantern workshops, street performances, fire shows, and medieval jousting.",
+                "organisateur": "Pierre et Patrimoine ; Volunteers ; Artists",
+                "quiz": {
+                    "question": "Which impressive performance is featured during Pierre en Lumière?",
+                    "options": [
+                        {
+                            "text": "Fire show & medieval combat",
+                            "correct": true
+                        },
+                        {
+                            "text": "Horse racing",
+                            "correct": false
+                        },
+                        {
+                            "text": "Opera singing",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Conqueror's Light",
+                    "badgeIcon": "🔥"
+                },
+                "audioFile": "audio/event_1_en.mp3"
+            },
+            "de": {
+                "title": "1. Eröffnung Nachtmarkt & Pierre en Lumière",
+                "subtitle": "Vom 20. bis 22. Mai",
+                "audioText": "Eröffnung des Nachtmarkts und von Pierre en Lumière. Auf dem Programm stehen: Umzug, Laternenworkshop, Feuershow und mittelalterlicher Vollkontaktkampf (Buhurt).",
+                "organisateur": "Pierre et Patrimoine ; Freiwillige ; Künstler",
+                "quiz": {
+                    "question": "Welche beeindruckende Show wird bei Pierre en Lumière angeboten?",
+                    "options": [
+                        {
+                            "text": "Feuershow und mittelalterlicher Kampf",
+                            "correct": true
+                        },
+                        {
+                            "text": "Pferderennen",
+                            "correct": false
+                        },
+                        {
+                            "text": "Operngesang",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Licht des Eroberers",
+                    "badgeIcon": "🔥"
+                },
+                "audioFile": "audio/event_1_de.mp3"
             }
         },
         {
@@ -521,7 +1373,7 @@
             "title": "2. Festival Rempart : Exposition Photo Plein Air",
             "subtitle": "Du 1er juin au 1er novembre",
             "image": "photos/event_2.jpg",
-            "audioFile": "audio/event_2.mp3",
+            "audioFile": "audio/event_2_fr.mp3",
             "audioText": "Festival Rempart : grande exposition de plein air de photos le long des remparts historiques de Saint-James.",
             "organisateur": "Association CAMSM",
             "quiz": {
@@ -542,17 +1394,69 @@
                 ],
                 "badgeName": "Photographe des Remparts",
                 "badgeIcon": "📷"
+            },
+            "en": {
+                "title": "2. Rampart Festival: Outdoor Photo Exhibition",
+                "subtitle": "June 1 to November 1",
+                "audioText": "Rampart Festival: a large open-air photo exhibition along the historical ramparts of Saint-James.",
+                "organisateur": "CAMSM Association",
+                "quiz": {
+                    "question": "Where takes place the outdoor photo exhibition of the Rampart Festival?",
+                    "options": [
+                        {
+                            "text": "Along the ramparts",
+                            "correct": true
+                        },
+                        {
+                            "text": "Inside City Hall",
+                            "correct": false
+                        },
+                        {
+                            "text": "Inside the sports hall",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Rampart Photographer",
+                    "badgeIcon": "📷"
+                },
+                "audioFile": "audio/event_2_en.mp3"
+            },
+            "de": {
+                "title": "2. Festival Rempart: Open-Air-Fotoausstellung",
+                "subtitle": "Vom 1. Juni bis 1. November",
+                "audioText": "Festival Rempart: Große Open-Air-Fotoausstellung entlang der historischen Stadtmauern von Saint-James.",
+                "organisateur": "Verein CAMSM",
+                "quiz": {
+                    "question": "Wo findet die Open-Air-Fotoausstellung des Festival Rempart statt?",
+                    "options": [
+                        {
+                            "text": "Entlang der Stadtmauern",
+                            "correct": true
+                        },
+                        {
+                            "text": "Im Rathaus",
+                            "correct": false
+                        },
+                        {
+                            "text": "In der Sporthalle",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Fotograf der Stadtmauern",
+                    "badgeIcon": "📷"
+                },
+                "audioFile": "audio/event_2_de.mp3"
             }
         },
         {
             "id": 203,
             "qrCode": "EVENT-STOP-3",
-            "lat": 48.52332507266021,
-            "lng": -1.3304305293583973,
+            "lat": 48.523325,
+            "lng": -1.33043,
             "title": "3. Concert Espace le Conquérant",
             "subtitle": "Du 18 au 20 juin",
             "image": "photos/event_3.jpg",
-            "audioFile": "audio/event_3.mp3",
+            "audioFile": "audio/event_3_fr.mp3",
             "audioText": "Grands concerts musicaux à l'Espace le Conquérant pour célébrer le début de la saison estivale.",
             "organisateur": "Commune nouvelle",
             "quiz": {
@@ -573,6 +1477,58 @@
                 ],
                 "badgeName": "Mélomane de Saint-James",
                 "badgeIcon": "🎵"
+            },
+            "en": {
+                "title": "3. Espace le Conquérant Concerts",
+                "subtitle": "June 18 to 20",
+                "audioText": "Great musical concerts at Espace le Conquérant to celebrate the start of the summer season.",
+                "organisateur": "Saint-James Municipality",
+                "quiz": {
+                    "question": "Where does this festive musical concert take place?",
+                    "options": [
+                        {
+                            "text": "Espace le Conquérant",
+                            "correct": true
+                        },
+                        {
+                            "text": "Market Square",
+                            "correct": false
+                        },
+                        {
+                            "text": "City Hall Park",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Music Lover of Saint-James",
+                    "badgeIcon": "🎵"
+                },
+                "audioFile": "audio/event_3_en.mp3"
+            },
+            "de": {
+                "title": "3. Konzert Espace le Conquérant",
+                "subtitle": "Vom 18. bis 20. Juni",
+                "audioText": "Große Musikkonzerte im Espace le Conquérant zur Feier des Beginns der Sommersaison.",
+                "organisateur": "Gemeinde Saint-James",
+                "quiz": {
+                    "question": "Wo findet dieses festliche Musikkonzert statt?",
+                    "options": [
+                        {
+                            "text": "Espace le Conquérant",
+                            "correct": true
+                        },
+                        {
+                            "text": "Marktplatz",
+                            "correct": false
+                        },
+                        {
+                            "text": "Rathauspark",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Musikliebhaber von Saint-James",
+                    "badgeIcon": "🎵"
+                },
+                "audioFile": "audio/event_3_de.mp3"
             }
         },
         {
@@ -583,8 +1539,8 @@
             "title": "4. Exposition Guillaume le Conquérant & Maquette",
             "subtitle": "Du 25 juin au 18 juillet",
             "image": "photos/event_4.jpg",
-            "audioFile": "audio/event_4.mp3",
-            "audioText": "Exposition sur la période de Guillaume le Conquérant et présentation de la maquette du château. Conférences à l'Espace culturel de Saint-Benoît, Exposition de la réplique du château par l'EPN.",
+            "audioFile": "audio/event_4_fr.mp3",
+            "audioText": "Exposition sur la période de Guillaume le Conquérant et présentation de la maquette du château.",
             "organisateur": "Comité des fêtes",
             "quiz": {
                 "question": "Quelle maquette exceptionnelle est présentée lors de cette exposition ?",
@@ -604,6 +1560,58 @@
                 ],
                 "badgeName": "Bâtisseur du Château",
                 "badgeIcon": "🏰"
+            },
+            "en": {
+                "title": "4. William the Conqueror & Castle Model Exhibition",
+                "subtitle": "June 25 to July 18",
+                "audioText": "Exhibition on William the Conqueror's era featuring a detailed miniature replica of the castle.",
+                "organisateur": "Events Committee",
+                "quiz": {
+                    "question": "Which exceptional model is displayed during this exhibition?",
+                    "options": [
+                        {
+                            "text": "The castle replica",
+                            "correct": true
+                        },
+                        {
+                            "text": "Mont-Saint-Michel",
+                            "correct": false
+                        },
+                        {
+                            "text": "Rouen Cathedral",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Castle Builder",
+                    "badgeIcon": "🏰"
+                },
+                "audioFile": "audio/event_4_en.mp3"
+            },
+            "de": {
+                "title": "4. Ausstellung Wilhelm der Eroberer & Burgmodell",
+                "subtitle": "Vom 25. Juni bis 18. Juli",
+                "audioText": "Ausstellung über die Zeit Wilhelms des Eroberers mit Präsentation des detailgetreuen Burgmodells.",
+                "organisateur": "Festkomitee",
+                "quiz": {
+                    "question": "Welches außergewöhnliche Modell wird bei dieser Ausstellung gezeigt?",
+                    "options": [
+                        {
+                            "text": "Die Nachbildung der Burg",
+                            "correct": true
+                        },
+                        {
+                            "text": "Mont-Saint-Michel",
+                            "correct": false
+                        },
+                        {
+                            "text": "Die Kathedrale von Rouen",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Erbauer der Burg",
+                    "badgeIcon": "🏰"
+                },
+                "audioFile": "audio/event_4_de.mp3"
             }
         },
         {
@@ -614,9 +1622,9 @@
             "title": "5. Fête Communale d'Argouges",
             "subtitle": "3 et 4 juillet",
             "image": "photos/event_5.jpg",
-            "audioFile": "audio/event_5.mp3",
-            "audioText": "Grande fête communale d'Argouges avec animations populaires, restauration et convivativité pour toute la famille.",
-            "organisateur": "Paul Lebey ; bénévoles ; Commune nouvelle ; UCIA Restaurateurs de Saint-James",
+            "audioFile": "audio/event_5_fr.mp3",
+            "audioText": "Grande fête communale d'Argouges avec animations populaires, restauration et convivialité pour toute la famille.",
+            "organisateur": "Paul Lebey ; bénévoles ; UCIA",
             "quiz": {
                 "question": "Dans quel village associé se déroule cette fête communale début juillet ?",
                 "options": [
@@ -635,6 +1643,58 @@
                 ],
                 "badgeName": "Convive d'Argouges",
                 "badgeIcon": "🌾"
+            },
+            "en": {
+                "title": "5. Argouges Village Festival",
+                "subtitle": "July 3 and 4",
+                "audioText": "Argouges traditional local festival with family activities, food stalls, and games.",
+                "organisateur": "Paul Lebey ; Volunteers ; UCIA",
+                "quiz": {
+                    "question": "In which village takes place this festival at the start of July?",
+                    "options": [
+                        {
+                            "text": "Argouges",
+                            "correct": true
+                        },
+                        {
+                            "text": "Carnet",
+                            "correct": false
+                        },
+                        {
+                            "text": "Vergoncey",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Argouges Guest",
+                    "badgeIcon": "🌾"
+                },
+                "audioFile": "audio/event_5_en.mp3"
+            },
+            "de": {
+                "title": "5. Dorffest in Argouges",
+                "subtitle": "3. und 4. Juli",
+                "audioText": "Großes traditionelles Dorffest in Argouges mit Familienaktivitäten, Essen und Geselligkeit für alle.",
+                "organisateur": "Paul Lebey ; Freiwillige ; UCIA",
+                "quiz": {
+                    "question": "In welchem Ortsteil findet dieses Dorffest Anfang Juli statt?",
+                    "options": [
+                        {
+                            "text": "Argouges",
+                            "correct": true
+                        },
+                        {
+                            "text": "Carnet",
+                            "correct": false
+                        },
+                        {
+                            "text": "Vergoncey",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Gast von Argouges",
+                    "badgeIcon": "🌾"
+                },
+                "audioFile": "audio/event_5_de.mp3"
             }
         },
         {
@@ -642,12 +1702,12 @@
             "qrCode": "EVENT-STOP-6",
             "lat": 48.5238,
             "lng": -1.3212,
-            "title": "6. Week-end du RDV des Artistes & Feux d'artifice",
+            "title": "6. RDV des Artistes & Feux d'artifice",
             "subtitle": "10 et 11 juillet",
             "image": "photos/event_6.jpg",
-            "audioFile": "audio/event_6.mp3",
-            "audioText": "Week-end du RDV des artistes : Démonstrations sur bois, fabrication de bourses en cuir, atelier lanternes, et feux d'artifice spectaculaires.",
-            "organisateur": "Paul Lebey ; bénévoles ; Commune nouvelle ; UCIA Restaurateurs de Saint-James",
+            "audioFile": "audio/event_6_fr.mp3",
+            "audioText": "Week-end du RDV des artistes : Démonstrations sur bois, fabrication de bourses en cuir, et feux d'artifice spectaculaires.",
+            "organisateur": "Paul Lebey ; bénévoles ; UCIA",
             "quiz": {
                 "question": "Quels ateliers artisanaux sont proposés durant ce week-end ?",
                 "options": [
@@ -666,6 +1726,58 @@
                 ],
                 "badgeName": "Artisan d'Art",
                 "badgeIcon": "🎨"
+            },
+            "en": {
+                "title": "6. Artists Gathering & Fireworks",
+                "subtitle": "July 10 and 11",
+                "audioText": "Artists' Gathering weekend: Woodwork demonstrations, leather crafting, and fireworks.",
+                "organisateur": "Paul Lebey ; Volunteers ; UCIA",
+                "quiz": {
+                    "question": "Which craft workshops are offered during this weekend?",
+                    "options": [
+                        {
+                            "text": "Woodworking & leather pouches",
+                            "correct": true
+                        },
+                        {
+                            "text": "Pottery and ceramics",
+                            "correct": false
+                        },
+                        {
+                            "text": "Silk weaving",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Master Craftsman",
+                    "badgeIcon": "🎨"
+                },
+                "audioFile": "audio/event_6_en.mp3"
+            },
+            "de": {
+                "title": "6. Künstlertreffen & Feuerwerk",
+                "subtitle": "10. und 11. Juli",
+                "audioText": "Wochenende des Künstlertreffens: Holzarbeitsvorführungen, Herstellung von Lederbeuteln und ein spektakuläres Feuerwerk.",
+                "organisateur": "Paul Lebey ; Freiwillige ; UCIA",
+                "quiz": {
+                    "question": "Welche Handwerksworkshops werden an diesem Wochenende angeboten?",
+                    "options": [
+                        {
+                            "text": "Holzarbeiten & Lederbeutel",
+                            "correct": true
+                        },
+                        {
+                            "text": "Töpferei und Keramik",
+                            "correct": false
+                        },
+                        {
+                            "text": "Seidenweberei",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Meisterhandwerker",
+                    "badgeIcon": "🎨"
+                },
+                "audioFile": "audio/event_6_de.mp3"
             }
         },
         {
@@ -676,7 +1788,7 @@
             "title": "7. Grand Banquet, Concert & Soirée DJ",
             "subtitle": "Soirée du 10 juillet",
             "image": "photos/event_7.jpg",
-            "audioFile": "audio/event_7.mp3",
+            "audioFile": "audio/event_7_fr.mp3",
             "audioText": "Soirée festive du RDV des artistes : Grand banquet avec repas convivial, concert live et soirée animée par un DJ.",
             "organisateur": "Comité des fêtes",
             "quiz": {
@@ -697,6 +1809,58 @@
                 ],
                 "badgeName": "Banqueteur Festif",
                 "badgeIcon": "🍷"
+            },
+            "en": {
+                "title": "7. Great Banquet, Concert & DJ Night",
+                "subtitle": "Evening of July 10",
+                "audioText": "Festive evening: Grand banquet meal, live music concert, and DJ party night.",
+                "organisateur": "Events Committee",
+                "quiz": {
+                    "question": "What is included in the July 10 festive evening?",
+                    "options": [
+                        {
+                            "text": "Grand banquet, concert and DJ night",
+                            "correct": true
+                        },
+                        {
+                            "text": "A night marathon",
+                            "correct": false
+                        },
+                        {
+                            "text": "A card game tournament",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Festive Banquet Guest",
+                    "badgeIcon": "🍷"
+                },
+                "audioFile": "audio/event_7_en.mp3"
+            },
+            "de": {
+                "title": "7. Großes Bankett, Konzert & DJ-Abend",
+                "subtitle": "Abend des 10. Juli",
+                "audioText": "Festlicher Abend des Künstlertreffens: Großes Bankett mit geselligem Essen, Live-Konzert und Party mit DJ.",
+                "organisateur": "Festkomitee",
+                "quiz": {
+                    "question": "Was umfasst der festliche Abend am 10. Juli?",
+                    "options": [
+                        {
+                            "text": "Großes Bankett, Konzert und DJ-Abend",
+                            "correct": true
+                        },
+                        {
+                            "text": "Einen Nachtmarathon",
+                            "correct": false
+                        },
+                        {
+                            "text": "Ein Kartenturnier",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Festlicher Bankettgast",
+                    "badgeIcon": "🍷"
+                },
+                "audioFile": "audio/event_7_de.mp3"
             }
         },
         {
@@ -707,7 +1871,7 @@
             "title": "8. Fête de Carnet",
             "subtitle": "24 et 25 juillet",
             "image": "photos/event_8.jpg",
-            "audioFile": "audio/event_8.mp3",
+            "audioFile": "audio/event_8_fr.mp3",
             "audioText": "Traditionnelle Fête de Carnet : animations locales, jeux champêtres et repas festif dans le village de Carnet.",
             "organisateur": "Comité des fêtes",
             "quiz": {
@@ -728,6 +1892,58 @@
                 ],
                 "badgeName": "Joyeux de Carnet",
                 "badgeIcon": "🌻"
+            },
+            "en": {
+                "title": "8. Carnet Village Festival",
+                "subtitle": "July 24 and 25",
+                "audioText": "Traditional Carnet Festival featuring outdoor games, festive meals, and local performances.",
+                "organisateur": "Events Committee",
+                "quiz": {
+                    "question": "In which village takes place the July 24-25 festival?",
+                    "options": [
+                        {
+                            "text": "Carnet",
+                            "correct": true
+                        },
+                        {
+                            "text": "Montjoie-Saint-Martin",
+                            "correct": false
+                        },
+                        {
+                            "text": "Saint-Aubin-de-Terregatte",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Carnet Joyful Friend",
+                    "badgeIcon": "🌻"
+                },
+                "audioFile": "audio/event_8_en.mp3"
+            },
+            "de": {
+                "title": "8. Dorffest in Carnet",
+                "subtitle": "24. und 25. Juli",
+                "audioText": "Traditionelles Fest in Carnet: lokale Animationen, Spiele im Freien und festliches Essen im Dorf Carnet.",
+                "organisateur": "Festkomitee",
+                "quiz": {
+                    "question": "In welchem Ortsteil findet das Fest am 24. und 25. Juli statt?",
+                    "options": [
+                        {
+                            "text": "Carnet",
+                            "correct": true
+                        },
+                        {
+                            "text": "Montjoie-Saint-Martin",
+                            "correct": false
+                        },
+                        {
+                            "text": "Saint-Aubin-de-Terregatte",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Fröhlicher Freund von Carnet",
+                    "badgeIcon": "🌻"
+                },
+                "audioFile": "audio/event_8_de.mp3"
             }
         },
         {
@@ -738,7 +1954,7 @@
             "title": "9. Fête de La Croix-Avranchin",
             "subtitle": "21 et 22 août",
             "image": "photos/event_9.jpg",
-            "audioFile": "audio/event_9.mp3",
+            "audioFile": "audio/event_9_fr.mp3",
             "audioText": "Fête patrimoniale et conviviale de La Croix-Avranchin organisée en fin d'été.",
             "organisateur": "Pierre et Patrimoine ; Comité des fêtes",
             "quiz": {
@@ -759,6 +1975,58 @@
                 ],
                 "badgeName": "Pèlerin de la Croix",
                 "badgeIcon": "✝️"
+            },
+            "en": {
+                "title": "9. La Croix-Avranchin Festival",
+                "subtitle": "August 21 and 22",
+                "audioText": "Heritage and community festival of La Croix-Avranchin held in late summer.",
+                "organisateur": "Pierre et Patrimoine ; Events Committee",
+                "quiz": {
+                    "question": "Which village is honored during the August 21-22 festival?",
+                    "options": [
+                        {
+                            "text": "La Croix-Avranchin",
+                            "correct": true
+                        },
+                        {
+                            "text": "Vessey",
+                            "correct": false
+                        },
+                        {
+                            "text": "Pontorson",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Croix Pilgrim",
+                    "badgeIcon": "✝️"
+                },
+                "audioFile": "audio/event_9_en.mp3"
+            },
+            "de": {
+                "title": "9. Fest von La Croix-Avranchin",
+                "subtitle": "21. und 22. August",
+                "audioText": "Geselliges Heimat- und Kulturfest in La Croix-Avranchin im Spätsommer.",
+                "organisateur": "Pierre et Patrimoine ; Festkomitee",
+                "quiz": {
+                    "question": "Welches Dorf steht beim Fest am 21. und 22. August im Mittelpunkt?",
+                    "options": [
+                        {
+                            "text": "La Croix-Avranchin",
+                            "correct": true
+                        },
+                        {
+                            "text": "Vessey",
+                            "correct": false
+                        },
+                        {
+                            "text": "Pontorson",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Pilger von La Croix",
+                    "badgeIcon": "✝️"
+                },
+                "audioFile": "audio/event_9_de.mp3"
             }
         },
         {
@@ -766,12 +2034,12 @@
             "qrCode": "EVENT-STOP-10",
             "lat": 48.524,
             "lng": -1.322,
-            "title": "10. Promenades, Chasse au Trésor & Cinéma Plein Air",
+            "title": "10. Chasse au Trésor & Cinéma Plein Air",
             "subtitle": "Période estivale",
             "image": "photos/event_10.jpg",
-            "audioFile": "audio/event_10.mp3",
-            "audioText": "Pendant toute la période estivale : Promenade sur les pas de Guillaume proposée par Pierre et Patrimoine, grande chasse au trésor et projection de film en plein air.",
-            "organisateur": "Commune nouvelle ; Pierre et Patrimoine ; Chimères et Singulières",
+            "audioFile": "audio/event_10_fr.mp3",
+            "audioText": "Pendant toute la période estivale : Promenade guidée, grande chasse au trésor et projection de film en plein air.",
+            "organisateur": "Commune nouvelle ; Pierre et Patrimoine",
             "quiz": {
                 "question": "Quelle activité ludique est proposée aux familles tout l'été ?",
                 "options": [
@@ -790,19 +2058,71 @@
                 ],
                 "badgeName": "Chasseur de Trésor",
                 "badgeIcon": "🗺️"
+            },
+            "en": {
+                "title": "10. Treasure Hunt & Outdoor Cinema",
+                "subtitle": "Summer Season",
+                "audioText": "Throughout the summer: Guided heritage walks, treasure hunt, and outdoor movie screenings.",
+                "organisateur": "Municipality ; Pierre et Patrimoine",
+                "quiz": {
+                    "question": "Which fun activity is available for families all summer?",
+                    "options": [
+                        {
+                            "text": "Treasure hunt & outdoor cinema",
+                            "correct": true
+                        },
+                        {
+                            "text": "Submarine escape game",
+                            "correct": false
+                        },
+                        {
+                            "text": "Hot air balloon flight",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Treasure Hunter",
+                    "badgeIcon": "🗺️"
+                },
+                "audioFile": "audio/event_10_en.mp3"
+            },
+            "de": {
+                "title": "10. Schatzsuche & Open-Air-Kino",
+                "subtitle": "Sommersaison",
+                "audioText": "Den ganzen Sommer über: Geführte Spaziergänge, große Schatzsuche und Filmvorführungen unter freiem Himmel.",
+                "organisateur": "Gemeinde ; Pierre et Patrimoine",
+                "quiz": {
+                    "question": "Welche unterhaltsame Aktivität wird Familien den ganzen Sommer über angeboten?",
+                    "options": [
+                        {
+                            "text": "Schatzsuche & Open-Air-Kino",
+                            "correct": true
+                        },
+                        {
+                            "text": "Unterwasser-Escape-Game",
+                            "correct": false
+                        },
+                        {
+                            "text": "Heißluftballonfahrt",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Schatzjäger",
+                    "badgeIcon": "🗺️"
+                },
+                "audioFile": "audio/event_10_de.mp3"
             }
         },
         {
             "id": 211,
             "qrCode": "EVENT-STOP-11",
-            "lat": 48.52332507266021,
-            "lng": -1.3304305293583973,
+            "lat": 48.523325,
+            "lng": -1.33043,
             "title": "11. Foire Saint-Macé & Village Médiéval",
             "subtitle": "Foire Saint-Macé",
             "image": "photos/event_11.jpg",
-            "audioFile": "audio/event_11.mp3",
-            "audioText": "Grande Foire Saint-Macé : Village médiéval sur la Place du Calvaire, spectacle équestre, démonstrations diverses et toujours des balades dans les remparts.",
-            "organisateur": "Commune nouvelle ; Pierre et Patrimoine ; Chimères et Singulières",
+            "audioFile": "audio/event_11_fr.mp3",
+            "audioText": "Grande Foire Saint-Macé : Village médiéval sur la Place du Calvaire, spectacle équestre, et démonstrations.",
+            "organisateur": "Commune nouvelle ; Pierre et Patrimoine",
             "quiz": {
                 "question": "Où s'installe le village médiéval de la Foire Saint-Macé ?",
                 "options": [
@@ -821,6 +2141,58 @@
                 ],
                 "badgeName": "Seigneur de Saint-Macé",
                 "badgeIcon": "⚔️"
+            },
+            "en": {
+                "title": "11. Saint-Macé Fair & Medieval Village",
+                "subtitle": "Saint-Macé Fair",
+                "audioText": "Grand Saint-Macé Fair: Medieval village on Place du Calvaire, equestrian shows, and craft demonstrations.",
+                "organisateur": "Municipality ; Pierre et Patrimoine",
+                "quiz": {
+                    "question": "Where is the medieval village of Saint-Macé Fair located?",
+                    "options": [
+                        {
+                            "text": "On Place du Calvaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "In Villecartier forest",
+                            "correct": false
+                        },
+                        {
+                            "text": "In the supermarket parking",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Lord of Saint-Macé",
+                    "badgeIcon": "⚔️"
+                },
+                "audioFile": "audio/event_11_en.mp3"
+            },
+            "de": {
+                "title": "11. Jahrmarkt Saint-Macé & Mittelalterdorf",
+                "subtitle": "Jahrmarkt Saint-Macé",
+                "audioText": "Großer Jahrmarkt Saint-Macé: Mittelalterdorf auf dem Place du Calvaire, Reitershow und Handwerksvorführungen.",
+                "organisateur": "Gemeinde ; Pierre et Patrimoine",
+                "quiz": {
+                    "question": "Wo wird das Mittelalterdorf des Jahrmarkts Saint-Macé aufgebaut?",
+                    "options": [
+                        {
+                            "text": "Auf dem Place du Calvaire",
+                            "correct": true
+                        },
+                        {
+                            "text": "Im Wald von Villecartier",
+                            "correct": false
+                        },
+                        {
+                            "text": "Auf dem Supermarktparkplatz",
+                            "correct": false
+                        }
+                    ],
+                    "badgeName": "Herr von Saint-Macé",
+                    "badgeIcon": "⚔️"
+                },
+                "audioFile": "audio/event_11_de.mp3"
             }
         }
     ]
