@@ -2,6 +2,7 @@ let CIRCUIT_HISTORIQUE = [];
 let CIRCUIT_EVENEMENTIEL = [];
 let activeCircuit = 'evenementiel';
 let activeStopId = 201;
+let currentLang = 'fr'; // 'fr' or 'en'
 let map = null;
 let markers = {};
 let userLocationMarker = null;
@@ -10,6 +11,81 @@ let html5QrCode = null;
 let unlockedBadges = JSON.parse(localStorage.getItem('stjames_badges_v10') || '[]');
 let currentAudioElement = null;
 let deferredPrompt = null;
+
+const uiTexts = {
+    fr: {
+        subHeader: "Application Mobiles & Événements",
+        passBtn: "Pass du Chevalier",
+        circuitLabel: "Circuit :",
+        lblBtnEvent: "Programme Événements (11 Bleu)",
+        lblBtnHist: "Historique (15 Doré)",
+        gpsSearching: "<strong>GPS Actif :</strong> En recherche de position...",
+        gpsActive: "<strong>GPS Actif :</strong> ",
+        loading: "Chargement du programme...",
+        qrTitle: "Scannez le QR Code de l'événement",
+        qrQuickSelect: "Sélection directe rapide pour essai :",
+        passTitle: "Le Pass du Chevalier de Saint-James",
+        passDesc: "Débloquez tous les blasons événementiels et historiques !",
+        passClose: "Fermer",
+        navMap: "Carte",
+        navScan: "Scanner",
+        navEvents: "Événements",
+        prev: "Précédent",
+        next: "Suivant",
+        eventLabel: "Événement",
+        stopLabel: "Étape",
+        organization: "Organisation",
+        audioTitle: "Guide Audio Personnel",
+        audioListen: "Écouter l'enregistrement audio",
+        audioPause: "Mettre en Pause",
+        audioPlaying: "Lecture en cours...",
+        audioReady: "Prêt pour l'écoute",
+        summaryTitle: "résumé audio",
+        quizTitle: "Quiz de Validation",
+        unlocked: "Débloqué",
+        badgeLabel: "Blason :",
+        unlockedBadgeText: "Blason Débloqué",
+        lockedBadgeText: "Verrouillé",
+        correctAlert: "✨ Bravo ! Bonne réponse. Le blason a été débloqué dans votre Pass.",
+        wrongAlert: "Oups ! Réponse incorrecte. Réessayez !"
+    },
+    en: {
+        subHeader: "Mobile & Events Application",
+        passBtn: "Knight's Pass",
+        circuitLabel: "Tour:",
+        lblBtnEvent: "Events Program (11 Blue)",
+        lblBtnHist: "History Tour (15 Gold)",
+        gpsSearching: "<strong>GPS Active:</strong> Searching position...",
+        gpsActive: "<strong>GPS Active:</strong> ",
+        loading: "Loading program...",
+        qrTitle: "Scan the event QR Code",
+        qrQuickSelect: "Quick direct selection for testing:",
+        passTitle: "Saint-James Knight's Pass",
+        passDesc: "Unlock all event and historic crests!",
+        passClose: "Close",
+        navMap: "Map",
+        navScan: "Scan",
+        navEvents: "Events",
+        prev: "Previous",
+        next: "Next",
+        eventLabel: "Event",
+        stopLabel: "Stop",
+        organization: "Organizer",
+        audioTitle: "Personal Audio Guide",
+        audioListen: "Listen to audio recording",
+        audioPause: "Pause Audio",
+        audioPlaying: "Playing...",
+        audioReady: "Ready to listen",
+        summaryTitle: "audio summary",
+        quizTitle: "Validation Quiz",
+        unlocked: "Unlocked",
+        badgeLabel: "Badge:",
+        unlockedBadgeText: "Crest Unlocked",
+        lockedBadgeText: "Locked",
+        correctAlert: "✨ Well done! Correct answer. The crest has been unlocked in your Pass.",
+        wrongAlert: "Oops! Incorrect answer. Try again!"
+    }
+};
 
 // Enregistrement PWA Service Worker
 if ('serviceWorker' in navigator) {
@@ -54,6 +130,7 @@ window.onload = function() {
             if (CIRCUIT_EVENEMENTIEL.length > 0) {
                 activeStopId = CIRCUIT_EVENEMENTIEL[0].id;
             }
+            applyLanguageUI();
             renderActiveStop(activeStopId);
             updateBadgeCount();
             startLiveGeolocation();
@@ -67,15 +144,57 @@ window.onload = function() {
                         <i class="fa-solid fa-triangle-exclamation text-3xl text-red-400"></i>
                         <h3 class="text-base font-bold text-red-200">Erreur de chargement des données</h3>
                         <p class="text-xs text-slate-300">Impossible d'accéder à <code>data.json</code>.</p>
-                        <p class="text-[11px] text-slate-400">Vérifiez que le fichier data.json est présent dans le même dossier.</p>
                     </div>
                 `;
             }
         });
 };
 
+function toggleLanguage() {
+    currentLang = (currentLang === 'fr') ? 'en' : 'fr';
+    const flagEl = document.getElementById('langFlag');
+    const codeEl = document.getElementById('langCode');
+    if (flagEl) flagEl.textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+    if (codeEl) codeEl.textContent = currentLang.toUpperCase();
+    
+    applyLanguageUI();
+    redrawMapMarkers();
+    renderActiveStop(activeStopId);
+}
+
+function applyLanguageUI() {
+    const t = uiTexts[currentLang];
+    const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = val;
+    };
+
+    setTxt('txtSubHeader', t.subHeader);
+    setTxt('txtPassBtn', t.passBtn);
+    setTxt('txtCircuitLabel', t.circuitLabel);
+    setTxt('lblBtnEvent', t.lblBtnEvent);
+    setTxt('lblBtnHist', t.lblBtnHist);
+    setTxt('txtLoading', t.loading);
+    setTxt('txtQrModalTitle', t.qrTitle);
+    setTxt('txtQrQuickSelect', t.qrQuickSelect);
+    setTxt('txtPassModalTitle', t.passTitle);
+    setTxt('txtPassModalDesc', t.passDesc);
+    setTxt('btnPassClose', t.passClose);
+    setTxt('navMap', t.navMap);
+    setTxt('navScan', t.navScan);
+    setTxt('navEvents', t.navEvents);
+}
+
 function getActiveList() {
     return activeCircuit === 'historique' ? CIRCUIT_HISTORIQUE : CIRCUIT_EVENEMENTIEL;
+}
+
+function getLocalizedStop(stop) {
+    if (!stop) return stop;
+    if (currentLang === 'en' && stop.en) {
+        return { ...stop, ...stop.en };
+    }
+    return stop;
 }
 
 function initMap() {
@@ -104,7 +223,8 @@ function redrawMapMarkers() {
         L.polyline(routeCoords, { color: '#3b82f6', weight: 4, dashArray: '6, 8', opacity: 0.85 }).addTo(map);
     }
 
-    list.forEach((stop, index) => {
+    list.forEach((rawStop, index) => {
+        const stop = getLocalizedStop(rawStop);
         const isEvent = (activeCircuit === 'evenementiel');
         const displayLabel = isEvent ? (index + 1) : stop.id;
         const bgColor = isEvent ? (stop.id === activeStopId ? 'bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40 scale-110' : 'bg-slate-900 text-blue-400 border-blue-500/50')
@@ -177,29 +297,16 @@ function updateUserPositionOnMap(lat, lng, accuracy) {
     
     const statusText = document.getElementById('gpsStatusText');
     if (statusText) {
-        statusText.innerHTML = "<span class='text-sky-400 font-bold'><i class='fa-solid fa-location-dot mr-1.5'></i>GPS Actif :</span> " + lat.toFixed(5) + ", " + lng.toFixed(5);
+        statusText.innerHTML = uiTexts[currentLang].gpsActive + lat.toFixed(5) + ", " + lng.toFixed(5);
     }
 }
 
 function startLiveGeolocation() {
     if ("geolocation" in navigator) {
-        const geoOptions = {
-            enableHighAccuracy: true,
-            timeout: 20000,
-            maximumAge: 5000
-        };
-
+        const geoOptions = { enableHighAccuracy: true, timeout: 20000, maximumAge: 5000 };
         navigator.geolocation.watchPosition(
-            position => {
-                updateUserPositionOnMap(position.coords.latitude, position.coords.longitude, position.coords.accuracy);
-            },
-            error => {
-                console.warn("Erreur GPS (watchPosition):", error.code, error.message);
-                const statusText = document.getElementById('gpsStatusText');
-                if (statusText) {
-                    statusText.innerHTML = "<span class='text-amber-300'><i class='fa-solid fa-triangle-exclamation mr-1'></i>GPS : En attente de signal...</span>";
-                }
-            },
+            position => updateUserPositionOnMap(position.coords.latitude, position.coords.longitude, position.coords.accuracy),
+            error => console.warn("GPS error:", error),
             geoOptions
         );
     }
@@ -207,34 +314,15 @@ function startLiveGeolocation() {
 
 function locateUser() {
     if ("geolocation" in navigator) {
-        const geoOptions = {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
-        };
-
         navigator.geolocation.getCurrentPosition(
             position => {
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
                 updateUserPositionOnMap(lat, lng, position.coords.accuracy);
                 map.setView([lat, lng], 17);
-                if (userLocationMarker) userLocationMarker.openPopup();
             },
-            error => {
-                console.warn("Erreur GPS (getCurrentPosition):", error.code, error.message);
-                let errorMsg = "Impossible de récupérer votre position.";
-                if (error.code === error.PERMISSION_DENIED) {
-                    errorMsg = "L'accès à la géolocalisation a été refusé. Vérifiez les réglages de votre navigateur.";
-                } else if (error.code === error.TIMEOUT) {
-                    errorMsg = "Délai dépassé : signal GPS trop faible (êtes-vous à l'intérieur ?).";
-                }
-                alert(errorMsg);
-            },
-            geoOptions
+            error => alert("Impossible de récupérer votre position GPS.")
         );
-    } else {
-        alert("La géolocalisation n'est pas disponible sur votre appareil.");
     }
 }
 
@@ -243,8 +331,6 @@ function simulateUserGPS() {
     const simLng = -1.321588;
     updateUserPositionOnMap(simLat, simLng, 15);
     map.setView([simLat, simLng], 17);
-    if (userLocationMarker) userLocationMarker.openPopup();
-    alert("Position GPS simulée sur la Place Calvaire !");
 }
 
 function selectStop(stopId) {
@@ -262,12 +348,12 @@ function selectStop(stopId) {
             const isEvent = (activeCircuit === 'evenementiel');
             if (s.id === stopId) {
                 el.className = isEvent 
-                    ? "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40"
-                    : "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-500/40";
+                    ? "w-6 h-6 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40"
+                    : "w-6 h-6 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-500/40";
             } else {
                 el.className = isEvent
-                    ? "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform bg-slate-900 text-blue-400 border-blue-500/50"
-                    : "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform bg-slate-900 text-amber-400 border-amber-500/50";
+                    ? "w-6 h-6 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform bg-slate-900 text-blue-400 border-blue-500/50"
+                    : "w-6 h-6 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform bg-slate-900 text-amber-400 border-amber-500/50";
             }
         }
     });
@@ -277,8 +363,11 @@ function selectStop(stopId) {
 
 function renderActiveStop(stopId) {
     const list = getActiveList();
-    const stop = list.find(s => s.id === stopId) || list[0];
-    if (!stop) return;
+    const rawStop = list.find(s => s.id === stopId) || list[0];
+    if (!rawStop) return;
+    const stop = getLocalizedStop(rawStop);
+
+    const t = uiTexts[currentLang];
     const isBadgeEarned = unlockedBadges.includes(stop.id);
     const container = document.getElementById('stopDetailView');
     const isEvent = (activeCircuit === 'evenementiel');
@@ -287,9 +376,9 @@ function renderActiveStop(stopId) {
     if (stop.organisateur) {
         orgSection = `
             <div class="bg-slate-900/90 border border-blue-500/30 rounded-xl p-3 flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-users"></i></div>
+                <div class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-users"></i></div>
                 <div>
-                    <span class="text-[10px] uppercase font-bold text-blue-400 tracking-wider">Organisation</span>
+                    <span class="text-[10px] uppercase font-bold text-blue-400 tracking-wider">${t.organization}</span>
                     <p class="text-xs font-semibold text-slate-200">${stop.organisateur}</p>
                 </div>
             </div>
@@ -298,12 +387,11 @@ function renderActiveStop(stopId) {
 
     container.innerHTML = `
         <div class="flex items-center justify-between bg-slate-900/80 p-2 rounded-xl border border-slate-800">
-            <button onclick="navigateStop(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1"><i class="fa-solid fa-chevron-left"></i> Précédent</button>
-            <span class="text-xs font-semibold ${isEvent ? 'text-blue-400' : 'text-amber-400'} uppercase tracking-widest font-medieval">${isEvent ? 'Événement' : 'Étape'} (${list.indexOf(stop) + 1} / ${list.length})</span>
-            <button onclick="navigateStop(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1">Suivant <i class="fa-solid fa-chevron-right"></i></button>
+            <button onclick="navigateStop(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1"><i class="fa-solid fa-chevron-left"></i> ${t.prev}</button>
+            <span class="text-xs font-semibold ${isEvent ? 'text-blue-400' : 'text-amber-400'} uppercase tracking-widest font-medieval">${isEvent ? t.eventLabel : t.stopLabel} (${list.indexOf(rawStop) + 1} / ${list.length})</span>
+            <button onclick="navigateStop(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1">${t.next} <i class="fa-solid fa-chevron-right"></i></button>
         </div>
 
-        <!-- CARTE CARTE DETAIL CORRIGEE -->
         <div class="relative rounded-2xl overflow-hidden border ${isEvent ? 'border-blue-500/30' : 'border-amber-500/30'} bg-slate-900 shadow-2xl min-h-[14rem] flex flex-col justify-between p-4">
             <img src="${stop.image}" alt="${stop.title}" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none';"/>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/30 z-10 pointer-events-none"></div>
@@ -325,10 +413,10 @@ function renderActiveStop(stopId) {
         <div class="bg-slate-900/90 rounded-2xl border ${isEvent ? 'border-blue-500/30' : 'border-amber-500/30'} p-4 shadow-xl space-y-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-lg ${isEvent ? 'bg-blue-500/20 text-blue-400' : 'bg-amber-500/20 text-amber-400'} flex items-center justify-center"><i class="fa-solid fa-headphones"></i></div>
+                    <div class="w-6 h-6 rounded-lg ${isEvent ? 'bg-blue-500/20 text-blue-400' : 'bg-amber-500/20 text-amber-400'} flex items-center justify-center"><i class="fa-solid fa-headphones"></i></div>
                     <div>
-                        <h4 class="text-xs font-bold text-slate-200">Guide Audio Personnel</h4>
-                        <p class="text-[10px] text-slate-400" id="audioStatusText">Fichier : <strong class="text-slate-200">${stop.audioFile}</strong></p>
+                        <h4 class="text-xs font-bold text-slate-200">${t.audioTitle}</h4>
+                        <p class="text-[10px] text-slate-400" id="audioStatusText">${t.audioReady}</p>
                     </div>
                 </div>
             </div>
@@ -339,15 +427,15 @@ function renderActiveStop(stopId) {
                 <div id="audioProgressBar" class="bg-gradient-to-r ${isEvent ? 'from-blue-600 to-sky-400' : 'from-amber-600 to-yellow-400'} h-full w-0 transition-all"></div>
             </div>
 
-            <button onclick="toggleNativeAudio()" id="playAudioBtn" class="w-full py-2.5 bg-gradient-to-r ${isEvent ? 'from-blue-500 to-sky-400 hover:from-blue-600 hover:to-sky-500 text-white' : 'from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-slate-950'} font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+            <button onclick="toggleNativeAudio()" id="playAudioBtn" class="w-full py-2.5 bg-gradient-to-r ${isEvent ? 'from-blue-500 to-sky-400 text-white' : 'from-amber-500 to-yellow-400 text-slate-950'} font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
                 <i class="fa-solid fa-play text-sm" id="playAudioIcon"></i>
-                <span id="playAudioLabel">Écouter l'enregistrement audio</span>
+                <span id="playAudioLabel">${t.audioListen}</span>
             </button>
         </div>
 
         <div class="bg-slate-900/60 rounded-2xl border border-slate-800 p-4 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2">
             <div class="flex items-center justify-between ${isEvent ? 'text-blue-400' : 'text-amber-400'} font-semibold text-xs border-b border-slate-800 pb-2">
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Résumé Audio </span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> ${t.summaryTitle}</span>
             </div>
             <p class="pt-1">${stop.audioText}</p>
         </div>
@@ -357,11 +445,11 @@ function renderActiveStop(stopId) {
                 <div class="flex items-center gap-2">
                     <span class="text-2xl">${stop.quiz.badgeIcon}</span>
                     <div>
-                        <h3 class="font-medieval text-sm font-bold ${isEvent ? 'text-blue-300' : 'text-amber-300'}">Quiz de Validation</h3>
-                        <p class="text-[11px] text-slate-400">Blason : <strong class="${isEvent ? 'text-blue-200' : 'text-amber-200'}">${stop.quiz.badgeName}</strong></p>
+                        <h3 class="font-medieval text-sm font-bold ${isEvent ? 'text-blue-300' : 'text-amber-300'}">${t.quizTitle}</h3>
+                        <p class="text-[11px] text-slate-400">${t.badgeLabel} <strong class="${isEvent ? 'text-blue-200' : 'text-amber-200'}">${stop.quiz.badgeName}</strong></p>
                     </div>
                 </div>
-                ${isBadgeEarned ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Débloqué</span>` : ''}
+                ${isBadgeEarned ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>${t.unlocked}</span>` : ''}
             </div>
             <p class="text-xs font-medium text-slate-200 pt-1">${stop.quiz.question}</p>
             <div class="space-y-2">
@@ -407,7 +495,7 @@ function toggleNativeAudio() {
         currentAudioElement.play().then(() => {
             updateAudioUI(true);
         }).catch(err => {
-            alert("Fichier audio non trouvé dans le dossier 'audio/'.\n\nDéposez le fichier MP3 correspondant pour l'écouter !");
+            alert("Fichier audio non trouvé.");
         });
     } else {
         currentAudioElement.pause();
@@ -416,17 +504,18 @@ function toggleNativeAudio() {
 }
 
 function updateAudioUI(playing) {
+    const t = uiTexts[currentLang];
     const btnLabel = document.getElementById('playAudioLabel');
     const btnIcon = document.getElementById('playAudioIcon');
     const statusText = document.getElementById('audioStatusText');
     if (playing) {
-        if (btnLabel) btnLabel.innerText = "Mettre en Pause";
+        if (btnLabel) btnLabel.innerText = t.audioPause;
         if (btnIcon) btnIcon.className = "fa-solid fa-pause text-sm";
-        if (statusText) statusText.innerText = "Lecture en cours...";
+        if (statusText) statusText.innerText = t.audioPlaying;
     } else {
-        if (btnLabel) btnLabel.innerText = "Écouter l'enregistrement audio";
+        if (btnLabel) btnLabel.innerText = t.audioListen;
         if (btnIcon) btnIcon.className = "fa-solid fa-play text-sm";
-        if (statusText) statusText.innerText = "Prêt pour l'écoute";
+        if (statusText) statusText.innerText = t.audioReady;
     }
 }
 
@@ -474,19 +563,20 @@ function handleQRScannedCode(code) {
         switchView('stops');
         return;
     }
-    alert("QR Code non reconnu.");
+    alert("QR Code non reconnu / QR Code not recognized.");
 }
 
 function checkQuizAnswer(stopId, isCorrect) {
+    const t = uiTexts[currentLang];
     if (isCorrect) {
         if (!unlockedBadges.includes(stopId)) {
             unlockedBadges.push(stopId);
             localStorage.setItem('stjames_badges_v10', JSON.stringify(unlockedBadges));
             updateBadgeCount();
         }
-        alert("✨ Bravo ! Bonne réponse. Le blason a été débloqué dans votre Pass.");
+        alert(t.correctAlert);
         renderActiveStop(stopId);
-    } else { alert("Oups ! Réponse incorrecte. Réessayez !"); }
+    } else { alert(t.wrongAlert); }
 }
 
 function updateBadgeCount() {
@@ -495,18 +585,20 @@ function updateBadgeCount() {
 }
 
 function togglePassModal() {
+    const t = uiTexts[currentLang];
     const modal = document.getElementById('passModal');
     const grid = document.getElementById('badgesGrid');
     if (modal.classList.contains('hidden')) {
         const allStops = [...CIRCUIT_HISTORIQUE, ...CIRCUIT_EVENEMENTIEL];
-        grid.innerHTML = allStops.map(stop => {
+        grid.innerHTML = allStops.map(rawStop => {
+            const stop = getLocalizedStop(rawStop);
             const isUnlocked = unlockedBadges.includes(stop.id);
             return `
                 <div class="p-3 rounded-xl border ${isUnlocked ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-800/40 border-slate-800'} flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${isUnlocked ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-600'}">${stop.quiz.badgeIcon}</div>
                     <div>
                         <h4 class="font-medieval text-xs font-bold ${isUnlocked ? 'text-amber-300' : 'text-slate-500'}">${stop.quiz.badgeName}</h4>
-                        <p class="text-[10px] text-slate-400">${isUnlocked ? 'Blason Débloqué' : 'Verrouillé'}</p>
+                        <p class="text-[10px] text-slate-400">${isUnlocked ? t.unlockedBadgeText : t.lockedBadgeText}</p>
                     </div>
                 </div>
             `;
