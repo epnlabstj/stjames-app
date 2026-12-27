@@ -600,4 +600,3 @@ function switchView(view) {
     if (view === 'map') { mapSec.scrollIntoView({ behavior: 'smooth' }); }
     else if (view === 'stops') { document.getElementById('stopDetailView').scrollIntoView({ behavior: 'smooth' }); }
 }
-
