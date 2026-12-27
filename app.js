@@ -13,7 +13,7 @@ let deferredPrompt = null;
 
 const uiTexts = {
     fr: {
-        subHeader: "Application Mobile & Événements",
+        subHeader: "Application Mobiles & Événements",
         passBtn: "Pass du Chevalier",
         lblBtnEvent: "Événement 11",
         lblBtnHist: "Historique 15",
@@ -21,7 +21,7 @@ const uiTexts = {
         gpsActive: "<strong>GPS Actif :</strong> ",
         loading: "Chargement du programme...",
         passTitle: "Le Pass du Chevalier de Saint-James",
-        passDesc: "Débloquez tous les blasons événementiels et historiques !",
+        passDesc: "Débloquez tous les blasons historiques du patrimoine !",
         passClose: "Fermer",
         navMap: "Carte",
         navEvents: "Événements",
@@ -35,7 +35,7 @@ const uiTexts = {
         audioPause: "Mettre en Pause",
         audioPlaying: "Lecture en cours...",
         audioReady: "Prêt pour l'écoute",
-        summaryTitle: "résumé audio",
+        summaryTitle: "Explication du point",
         quizTitle: "Quiz de Validation",
         unlocked: "Débloqué",
         badgeLabel: "Blason :",
@@ -53,7 +53,7 @@ const uiTexts = {
         gpsActive: "<strong>GPS Active:</strong> ",
         loading: "Loading program...",
         passTitle: "Saint-James Knight's Pass",
-        passDesc: "Unlock all event and historic crests!",
+        passDesc: "Unlock all heritage crests!",
         passClose: "Close",
         navMap: "Map",
         navEvents: "Events",
@@ -67,7 +67,7 @@ const uiTexts = {
         audioPause: "Pause Audio",
         audioPlaying: "Playing...",
         audioReady: "Ready to listen",
-        summaryTitle: "audio summary",
+        summaryTitle: "Point explanation",
         quizTitle: "Validation Quiz",
         unlocked: "Unlocked",
         badgeLabel: "Badge:",
@@ -85,7 +85,7 @@ const uiTexts = {
         gpsActive: "<strong>GPS Aktiv:</strong> ",
         loading: "Programm wird geladen...",
         passTitle: "Ritterpass von Saint-James",
-        passDesc: "Schalten Sie alle Event- und Geschichtswappen frei!",
+        passDesc: "Schalten Sie alle historischen Wappen frei!",
         passClose: "Schließen",
         navMap: "Karte",
         navEvents: "Events",
@@ -99,7 +99,7 @@ const uiTexts = {
         audioPause: "Audio pausieren",
         audioPlaying: "Wiedergabe läuft...",
         audioReady: "Bereit zum Anhören",
-        summaryTitle: "Audio-Zusammenfassung",
+        summaryTitle: "Erläuterung zum Punkt",
         quizTitle: "Bestätigungs-Quiz",
         unlocked: "Freigeschaltet",
         badgeLabel: "Wappen:",
@@ -114,7 +114,7 @@ const uiTexts = {
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-            .then(reg => console.log('Service Worker OK'))
+            .then(() => console.log('Service Worker OK'))
             .catch(err => console.warn('Service Worker non actif:', err));
     });
 }
@@ -130,7 +130,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 function installPWA() {
     if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
+        deferredPrompt.userChoice.then(() => {
             deferredPrompt = null;
             const installBanner = document.getElementById('installBanner');
             if (installBanner) installBanner.classList.add('hidden');
@@ -138,7 +138,7 @@ function installPWA() {
     }
 }
 
-window.onload = function() {
+window.onload = function () {
     fetch('./data.json')
         .then(response => {
             if (!response.ok) {
@@ -183,7 +183,7 @@ function toggleLanguage() {
     const codeEl = document.getElementById('langCode');
     if (flagEl) flagEl.textContent = flags[currentLang];
     if (codeEl) codeEl.textContent = currentLang.toUpperCase();
-    
+
     applyLanguageUI();
     redrawMapMarkers();
     renderActiveStop(activeStopId);
@@ -242,7 +242,7 @@ function redrawMapMarkers() {
 
     const list = getActiveList();
     const routeCoords = list.map(s => [s.lat, s.lng]);
-    
+
     if (activeCircuit === 'historique' && routeCoords.length > 0) {
         L.polyline(routeCoords, { color: '#D4AF37', weight: 4, dashArray: '6, 8', opacity: 0.85 }).addTo(map);
     } else if (activeCircuit === 'evenementiel' && routeCoords.length > 0) {
@@ -253,9 +253,10 @@ function redrawMapMarkers() {
         const stop = getLocalizedStop(rawStop);
         const isEvent = (activeCircuit === 'evenementiel');
         const displayLabel = isEvent ? (index + 1) : stop.id;
-        const bgColor = isEvent ? (stop.id === activeStopId ? 'bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40 scale-110' : 'bg-slate-900 text-blue-400 border-blue-500/50')
-                                : (stop.id === activeStopId ? 'bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-500/40 scale-110' : 'bg-slate-900 text-amber-400 border-amber-500/50');
-        
+        const bgColor = isEvent
+            ? (stop.id === activeStopId ? 'bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40 scale-110' : 'bg-slate-900 text-blue-400 border-blue-500/50')
+            : (stop.id === activeStopId ? 'bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-500/40 scale-110' : 'bg-slate-900 text-amber-400 border-amber-500/50');
+
         const markerIcon = L.divIcon({
             className: 'custom-div-icon',
             html: `<div id="map-marker-${stop.id}" onclick="selectStop(${stop.id})" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs border-2 cursor-pointer shadow-xl transition-all transform hover:scale-110 ${bgColor}">${displayLabel}</div>`,
@@ -268,13 +269,21 @@ function redrawMapMarkers() {
     });
 }
 
+function stopCurrentAudio() {
+    if (currentAudioElement) {
+        currentAudioElement.pause();
+        currentAudioElement = null;
+    }
+}
+
 function switchCircuit(circuitType) {
+    stopCurrentAudio();
     activeCircuit = circuitType;
     const list = getActiveList();
     if (list.length > 0) {
         activeStopId = list[0].id;
     }
-    
+
     const btnHist = document.getElementById('btnCircuitHist');
     const btnEvent = document.getElementById('btnCircuitEvent');
     if (activeCircuit === 'historique') {
@@ -289,13 +298,13 @@ function switchCircuit(circuitType) {
     renderActiveStop(activeStopId);
 }
 
-function resetMapView() { 
+function resetMapView() {
     if (map) {
         const list = getActiveList();
         if (list.length > 0) {
             map.setView([list[0].lat, list[0].lng], 15);
         }
-    } 
+    }
 }
 
 function updateUserPositionOnMap(lat, lng, accuracy) {
@@ -320,7 +329,7 @@ function updateUserPositionOnMap(lat, lng, accuracy) {
         userLocationMarker = L.marker([lat, lng], { icon: googleMapsDotIcon, zIndexOffset: 9999 }).addTo(map).bindPopup("<b class='text-xs'>Vous êtes ici (Position GPS)</b>");
         userLocationCircle = L.circle([lat, lng], { radius: accuracy || 25, color: '#38bdf8', fillColor: '#38bdf8', fillOpacity: 0.2, weight: 1.5 }).addTo(map);
     }
-    
+
     const statusText = document.getElementById('gpsStatusText');
     if (statusText) {
         statusText.innerHTML = uiTexts[currentLang].gpsActive + lat.toFixed(5) + ", " + lng.toFixed(5);
@@ -347,7 +356,7 @@ function locateUser() {
                 updateUserPositionOnMap(lat, lng, position.coords.accuracy);
                 map.setView([lat, lng], 17);
             },
-            error => alert("Impossible de récupérer votre position GPS.")
+            () => alert("Impossible de récupérer votre position GPS.")
         );
     }
 }
@@ -361,19 +370,16 @@ function simulateUserGPS() {
 
 function selectStop(stopId) {
     activeStopId = stopId;
-    if (currentAudioElement) {
-        currentAudioElement.pause();
-        currentAudioElement = null;
-    }
+    stopCurrentAudio();
     renderActiveStop(stopId);
-    
+
     const list = getActiveList();
     list.forEach(s => {
         const el = document.getElementById(`map-marker-${s.id}`);
         if (el) {
             const isEvent = (activeCircuit === 'evenementiel');
             if (s.id === stopId) {
-                el.className = isEvent 
+                el.className = isEvent
                     ? "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-blue-500 text-white border-blue-300 ring-4 ring-blue-500/40"
                     : "w-8 h-8 rounded-full flex items-center justify-center font-bold font-medieval text-xs border-2 cursor-pointer shadow-xl transition-all transform scale-110 bg-amber-400 text-slate-950 border-amber-300 ring-4 ring-amber-500/40";
             } else {
@@ -397,7 +403,7 @@ function renderActiveStop(stopId) {
     const isBadgeEarned = unlockedBadges.includes(stop.id);
     const container = document.getElementById('stopDetailView');
     const isEvent = (activeCircuit === 'evenementiel');
-    
+
     let orgSection = '';
     if (stop.organisateur) {
         orgSection = `
@@ -410,6 +416,57 @@ function renderActiveStop(stopId) {
             </div>
         `;
     }
+
+    // Audio conservé uniquement pour le circuit historique (jaune doré)
+    const audioSection = isEvent ? '' : `
+        <div class="bg-slate-900/90 rounded-2xl border border-amber-500/30 p-4 shadow-xl space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-headphones"></i></div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-200">${t.audioTitle}</h4>
+                        <p class="text-[10px] text-slate-400" id="audioStatusText">${t.audioReady}</p>
+                    </div>
+                </div>
+            </div>
+
+            <audio id="nativeAudio" src="${stop.audioFile}" preload="metadata"></audio>
+
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden cursor-pointer" onclick="seekAudioNative(event)">
+                <div id="audioProgressBar" class="bg-gradient-to-r from-amber-600 to-yellow-400 h-full w-0 transition-all"></div>
+            </div>
+
+            <button onclick="toggleNativeAudio()" id="playAudioBtn" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+                <i class="fa-solid fa-play text-sm" id="playAudioIcon"></i>
+                <span id="playAudioLabel">${t.audioListen}</span>
+            </button>
+        </div>
+    `;
+
+    // Quiz conservé uniquement pour le circuit historique (jaune doré)
+    const quizSection = (isEvent || !stop.quiz) ? '' : `
+        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 border-amber-500/30 rounded-2xl border p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">${stop.quiz.badgeIcon}</span>
+                    <div>
+                        <h3 class="font-medieval text-sm font-bold text-amber-300">${t.quizTitle}</h3>
+                        <p class="text-[11px] text-slate-400">${t.badgeLabel} <strong class="text-amber-200">${stop.quiz.badgeName}</strong></p>
+                    </div>
+                </div>
+                ${isBadgeEarned ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>${t.unlocked}</span>` : ''}
+            </div>
+            <p class="text-xs font-medium text-slate-200 pt-1">${stop.quiz.question}</p>
+            <div class="space-y-2">
+                ${stop.quiz.options.map((opt) => `
+                    <button onclick="checkQuizAnswer(${stop.id},${opt.correct})" class="w-full p-2.5 text-left rounded-xl bg-slate-800/80 hover:bg-amber-500/20 hover:border-amber-500/50 border border-slate-700/60 text-xs text-slate-200 transition flex items-center justify-between">
+                        <span>${opt.text}</span>
+                        <i class="fa-regular fa-circle text-slate-500"></i>
+                    </button>
+                `).join('')}
+            </div>
+        </div>
+    `;
 
     container.innerHTML = `
         <div class="flex items-center justify-between bg-slate-900/80 p-2 rounded-xl border border-slate-800">
@@ -436,28 +493,7 @@ function renderActiveStop(stopId) {
 
         ${orgSection}
 
-        <div class="bg-slate-900/90 rounded-2xl border ${isEvent ? 'border-blue-500/30' : 'border-amber-500/30'} p-4 shadow-xl space-y-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-lg ${isEvent ? 'bg-blue-500/20 text-blue-400' : 'bg-amber-500/20 text-amber-400'} flex items-center justify-center"><i class="fa-solid fa-headphones"></i></div>
-                    <div>
-                        <h4 class="text-xs font-bold text-slate-200">${t.audioTitle}</h4>
-                        <p class="text-[10px] text-slate-400" id="audioStatusText">${t.audioReady}</p>
-                    </div>
-                </div>
-            </div>
-            
-            <audio id="nativeAudio" src="${stop.audioFile}" preload="metadata"></audio>
-
-            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden cursor-pointer" onclick="seekAudioNative(event)">
-                <div id="audioProgressBar" class="bg-gradient-to-r ${isEvent ? 'from-blue-600 to-sky-400' : 'from-amber-600 to-yellow-400'} h-full w-0 transition-all"></div>
-            </div>
-
-            <button onclick="toggleNativeAudio()" id="playAudioBtn" class="w-full py-2.5 bg-gradient-to-r ${isEvent ? 'from-blue-500 to-sky-400 text-white' : 'from-amber-500 to-yellow-400 text-slate-950'} font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
-                <i class="fa-solid fa-play text-sm" id="playAudioIcon"></i>
-                <span id="playAudioLabel">${t.audioListen}</span>
-            </button>
-        </div>
+        ${audioSection}
 
         <div class="bg-slate-900/60 rounded-2xl border border-slate-800 p-4 text-slate-300 text-xs sm:text-sm leading-relaxed space-y-2">
             <div class="flex items-center justify-between ${isEvent ? 'text-blue-400' : 'text-amber-400'} font-semibold text-xs border-b border-slate-800 pb-2">
@@ -466,44 +502,22 @@ function renderActiveStop(stopId) {
             <p class="pt-1">${stop.audioText}</p>
         </div>
 
-        <div class="bg-gradient-to-br from-slate-900 via-slate-900 ${isEvent ? 'to-blue-950/30 border-blue-500/30' : 'to-amber-950/30 border-amber-500/30'} rounded-2xl border p-4 space-y-3">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">${stop.quiz.badgeIcon}</span>
-                    <div>
-                        <h3 class="font-medieval text-sm font-bold ${isEvent ? 'text-blue-300' : 'text-amber-300'}">${t.quizTitle}</h3>
-                        <p class="text-[11px] text-slate-400">${t.badgeLabel} <strong class="${isEvent ? 'text-blue-200' : 'text-amber-200'}">${stop.quiz.badgeName}</strong></p>
-                    </div>
-                </div>
-                ${isBadgeEarned ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>${t.unlocked}</span>` : ''}
-            </div>
-            <p class="text-xs font-medium text-slate-200 pt-1">${stop.quiz.question}</p>
-            <div class="space-y-2">
-                ${stop.quiz.options.map((opt) => `
-                    <button onclick="checkQuizAnswer(${stop.id},${opt.correct})" class="w-full p-2.5 text-left rounded-xl bg-slate-800/80 ${isEvent ? 'hover:bg-blue-500/20 hover:border-blue-500/50' : 'hover:bg-amber-500/20 hover:border-amber-500/50'} border border-slate-700/60 text-xs text-slate-200 transition flex items-center justify-between">
-                        <span>${opt.text}</span>
-                        <i class="fa-regular fa-circle text-slate-500"></i>
-                    </button>
-                `).join('')}
-            </div>
-        </div>
+        ${quizSection}
     `;
 
-    setTimeout(() => {
-        currentAudioElement = document.getElementById('nativeAudio');
-        if (currentAudioElement) {
-            currentAudioElement.ontimeupdate = function() {
-                if (currentAudioElement.duration) {
-                    const percentage = (currentAudioElement.currentTime / currentAudioElement.duration) * 100;
-                    const bar = document.getElementById('audioProgressBar');
-                    if (bar) bar.style.width = `${percentage}%`;
-                }
-            };
-            currentAudioElement.onended = function() {
-                updateAudioUI(false);
-            };
-        }
-    }, 100);
+    currentAudioElement = isEvent ? null : document.getElementById('nativeAudio');
+    if (currentAudioElement) {
+        currentAudioElement.ontimeupdate = function () {
+            if (currentAudioElement.duration) {
+                const percentage = (currentAudioElement.currentTime / currentAudioElement.duration) * 100;
+                const bar = document.getElementById('audioProgressBar');
+                if (bar) bar.style.width = `${percentage}%`;
+            }
+        };
+        currentAudioElement.onended = function () {
+            updateAudioUI(false);
+        };
+    }
 }
 
 function navigateStop(direction) {
@@ -520,7 +534,7 @@ function toggleNativeAudio() {
     if (currentAudioElement.paused) {
         currentAudioElement.play().then(() => {
             updateAudioUI(true);
-        }).catch(err => {
+        }).catch(() => {
             alert("Fichier audio non trouvé.");
         });
     } else {
@@ -564,7 +578,9 @@ function checkQuizAnswer(stopId, isCorrect) {
         }
         alert(t.correctAlert);
         renderActiveStop(stopId);
-    } else { alert(t.wrongAlert); }
+    } else {
+        alert(t.wrongAlert);
+    }
 }
 
 function updateBadgeCount() {
@@ -577,8 +593,8 @@ function togglePassModal() {
     const modal = document.getElementById('passModal');
     const grid = document.getElementById('badgesGrid');
     if (modal.classList.contains('hidden')) {
-        const allStops = [...CIRCUIT_HISTORIQUE, ...CIRCUIT_EVENEMENTIEL];
-        grid.innerHTML = allStops.map(rawStop => {
+        const heritageStops = CIRCUIT_HISTORIQUE;
+        grid.innerHTML = heritageStops.map(rawStop => {
             const stop = getLocalizedStop(rawStop);
             const isUnlocked = unlockedBadges.includes(stop.id);
             return `
@@ -592,11 +608,16 @@ function togglePassModal() {
             `;
         }).join('');
         modal.classList.remove('hidden');
-    } else { modal.classList.add('hidden'); }
+    } else {
+        modal.classList.add('hidden');
+    }
 }
 
 function switchView(view) {
     const mapSec = document.getElementById('mapSection');
-    if (view === 'map') { mapSec.scrollIntoView({ behavior: 'smooth' }); }
-    else if (view === 'stops') { document.getElementById('stopDetailView').scrollIntoView({ behavior: 'smooth' }); }
+    if (view === 'map') {
+        mapSec.scrollIntoView({ behavior: 'smooth' });
+    } else if (view === 'stops') {
+        document.getElementById('stopDetailView').scrollIntoView({ behavior: 'smooth' });
+    }
 }
