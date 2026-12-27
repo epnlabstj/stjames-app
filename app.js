@@ -13,7 +13,7 @@ let deferredPrompt = null;
 
 const uiTexts = {
     fr: {
-        subHeader: "Application Mobiles & Événements",
+        subHeader: "Application Mobile & Événements",
         passBtn: "Pass du Chevalier",
         lblBtnEvent: "Événement 11",
         lblBtnHist: "Historique 15",
